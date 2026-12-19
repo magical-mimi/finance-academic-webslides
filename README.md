@@ -1,10 +1,12 @@
 # Teaching Web Slides
 
 **中文**　
-本 skill 是基于个人从事中国一级市场多年积累的商业计划书撰写经验所生成。目标是兼具既能维持学术所用的专业性，又可具备成熟商业计划书的精炼。
+本 skill 是基于个人从事中国一级市场多年积累的商业计划书撰写经验所生成的。它可协助你完成一份兼具既能维持学术所用的专业性，又可具备成熟商业计划书的精炼的网页。网页底部保留了导出为pdf的入口以便使用。
 Teaching Web Slides 是为课堂和组会设计的 Codex Skill。它把论文 PDF、PPT 或讲义整理成一个离线 HTML 文件，按 16∶9 分页。讲解时，原图、公式和关键数字可以放在同一页。你可以用方向键翻页，点开原图看细节，课后导出整套 PDF。
 
-**English**　Teaching Web Slides is a Codex skill for classes and research seminars. It turns papers, PowerPoint decks, or lecture notes into a single, offline 16:9 HTML presentation. Keep the original figure beside the equation and key results. Use the arrow keys to present, click a figure to zoom in, and export the slides as a PDF for your class.
+**English**　
+This skill is based on years of personal experience in writing business plans for China's primary market. It can help you create a webpage that is both professional enough for academic use and concise like a mature business plan. There's a link at the bottom of the page to export it as a PDF for convenience.
+Teaching Web Slides is a Codex skill for classes and research seminars. It turns papers, PowerPoint decks, or lecture notes into a single, offline 16:9 HTML presentation. Keep the original figure beside the equation and key results. Use the arrow keys to present, click a figure to zoom in, and export the slides as a PDF for your class.
 
 ## 两页案例 · Two-slide demo
 
