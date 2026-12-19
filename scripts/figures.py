@@ -34,7 +34,7 @@ def scale(values, zero=False, n=5):
     return ticks
 
 
-def chart(b, compact=False):
+def chart(b, compact=False, en=False):
     event = b['type']=='event'
     xlab,ylab=label(b['x'],25),label(b['y'],28)
     width=994 if compact else 1448
@@ -106,25 +106,29 @@ def chart(b, compact=False):
         return f'<line x1="{x1:.3f}" x2="{x2:.3f}" y1="{y1:.3f}" y2="{y2:.3f}" class="{style}"/>'
     def text(x,y,s,at="middle"):
         return f'<text x="{x:.3f}" y="{y:.3f}" text-anchor="{at}">{s}</text>'
-    pieces=[f'<svg class="plot" viewBox="0 0 {width} {height}" role="img" aria-label="{ylab}，横轴为{xlab}">']
+    axis = ', horizontal axis: ' if en else '，横轴为'
+    pieces=[f'<svg class="plot" viewBox="0 0 {width} {height}" role="img" aria-label="{ylab}{axis}{xlab}">']
     for y in yticks:
         pieces.extend([line(left,Y(y),right,Y(y),'zero' if y==0 else 'gridline'),text(left-16,Y(y)+7,fmt(y),'end')])
     for x in xticks:
         pieces += [line(X(x),bottom,X(x),bottom+7,'tick'),text(X(x),bottom+33,fmt(x))]
     pieces.append(text((left+right)/2,height-6,xlab))
     if event:
+        baseline = "Reference period" if en else "基期"
+        normalized = "Normalized reference period" if en else "归一化基期"
         if a<0<=z:
             pieces.append(line(X(0),top,X(0),bottom,'origin'))
-        pieces.append(f'<circle class="base" cx="{X(base):.3f}" cy="{Y(0):.3f}" r="7"><title>归一化基期 {base}</title></circle>')
+        pieces.append(f'<circle class="base" cx="{X(base):.3f}" cy="{Y(0):.3f}" r="7"><title>{normalized} {base}</title></circle>')
         for k,c,lo,hi in data:
             if c is None:
                 continue
             x,y=X(k),Y(c)
-            pieces.extend([f'<g class="estimate"><title>{k} 期，{c}，区间 [{lo}, {hi}]</title>',
+            estimate = f'Period {k}, {c}, interval' if en else f'{k} 期，{c}，区间'
+            pieces.extend([f'<g class="estimate"><title>{estimate} [{lo}, {hi}]</title>',
                 line(x,Y(lo),x,Y(hi),'ci'),line(x-9,Y(lo),x+9,Y(lo),'ci'),
                 line(x-9,Y(hi),x+9,Y(hi),'ci'),
                 f'<circle class="dot" cx="{x:.3f}" cy="{y:.3f}" r="7"/></g>'])
-        keys=f'<span>{legend}</span><span>○ 基期 {fmt(base)}</span>'
+        keys=f'<span>{legend}</span><span>○ {baseline} {fmt(base)}</span>'
     else:
         keys=''
         for i,s in enumerate(series):

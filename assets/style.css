@@ -341,6 +341,42 @@ aside .defs dd:last-child {margin-bottom:0}
 [data-density=low] .study-grid aside .prose p {line-height:1.58}
 [data-density=low] .study-grid aside .tex .katex-display {font-size:1.15em}
 
+/* Only pages that explicitly select an arrangement use these grids. */
+.study.arranged .story {flex:1 1 0; min-height:0; grid-template-rows:auto minmax(0,1fr)}
+.study.arranged .evidence {min-height:0; align-items:stretch; grid-template-rows:minmax(0,1fr)}
+.study.arranged .evidence>.blocks {
+  min-height:0; min-width:0; align-content:stretch; align-items:center; column-gap:1.6em;
+}
+.arranged .blocks>.image {display:flex; flex-direction:column; align-self:stretch; min-height:0}
+.arranged .blocks>.image .visual {height:auto; min-height:120px; flex:1}
+.arranged .block>.caption {color:var(--heading); font:600 1.06em/1.4 var(--sans)}
+.arranged .block.metrics {border-top:none; padding:0}
+.arranged .image>.caption {text-align:center}
+.arranged .block.prose p {text-wrap:pretty}
+.arranged .prose p:has(.katex .mfrac) {padding-block:.34em}
+.study.arranged.rows .evidence>.blocks {align-content:space-evenly; gap:1em}
+.arranged.rows .block {display:grid; grid-template-columns:9em minmax(0,1fr); column-gap:1.5em; align-items:baseline}
+.arranged.rows .block>.caption {grid-column:1; grid-row:1; margin:0}
+.arranged.rows .block>:not(.caption) {grid-column:2}
+.arranged.figure-right .blocks {
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  grid-template-rows:repeat(2,minmax(min-content,1fr));
+}
+.arranged.figure-right .image {grid-area:1 / 2 / 3 / 3}
+.study.arranged.figure-right .evidence>.blocks {row-gap:2.2em}
+.arranged.figure-right .block:first-child {align-self:end}
+.arranged.figure-right .block:nth-child(2) {align-self:start}
+.arranged.alternating .blocks {
+  grid-template-columns:minmax(0,44fr) minmax(0,24fr) minmax(0,32fr);
+  grid-template-rows:repeat(2,minmax(min-content,1fr));
+}
+.arranged.alternating .image {grid-column:span 2}
+.arranged.pair-below .blocks {
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);
+}
+.arranged.pair-below .block:first-child {grid-column:1 / -1}
+
 #print-deck {position:fixed; left:0; top:0; visibility:hidden; pointer-events:none}
 .print-page {
   width:1600px; height:900px; padding:0 32px; background:var(--paper); display:flex;
@@ -363,3 +399,22 @@ aside .defs dd:last-child {margin-bottom:0}
 
 [data-density=low] .study .evidence>.blocks:has(>.regression + .table) .table th:first-child {width:34%}
 [data-density=low] .study .evidence>.blocks:has(>.regression + .table) .table :is(td,th) {padding-block:.36em}
+
+/* Give English section labels enough room to read horizontally. Keep all data panels at their original scale. */
+html:lang(en) {--sans:"Helvetica Neue",Arial,"Segoe UI",sans-serif; --serif:Georgia,"Times New Roman",serif}
+html:lang(en) .section-name {
+  writing-mode:horizontal-tb; width:112px; justify-content:flex-start; padding-left:12px;
+  font:600 16px/1.25 var(--sans); letter-spacing:0; white-space:normal; text-align:left
+}
+html:lang(en) .brief :is(.intro,.method,.findings,.implication) {padding-left:123px}
+html:lang(en) .banded .section-name {width:145px}
+html:lang(en) .banded :is(.intro,.evidence) {padding-left:155px}
+html:lang(en) .brand b {font-family:var(--sans); font-weight:600; letter-spacing:-.02em}
+html:lang(en) .meta {font-family:var(--sans)}
+html:lang(en) h1 {font-weight:600; letter-spacing:-.018em}
+html:lang(en) .cover h1 {font-family:var(--serif); font-size:2.38em; font-weight:500; letter-spacing:-.025em}
+html:lang(en) .cover .lead {max-width:54em; line-height:1.45}
+html:lang(en) :is(h2,h3,p,.lead) {text-wrap:pretty}
+html:lang(en) .study-grid aside .caption {font-weight:600; letter-spacing:-.01em}
+html:lang(en) .study .study-grid aside p {line-height:1.4}
+html:lang(en) footer {font-family:var(--sans)}

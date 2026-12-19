@@ -1,45 +1,53 @@
-# Teaching Web Slides
+# Finance - Academic-webslides
 
-**中文**　
-本 skill 是基于个人从事中国一级市场多年积累的商业计划书撰写经验所生成的。它可协助你完成一份兼具既能维持学术所用的专业性，又可具备成熟商业计划书的精炼的网页。网页底部保留了导出为pdf的入口以便使用。
-Teaching Web Slides 是为课堂和组会设计的 Codex Skill。它把论文 PDF、PPT 或讲义整理成一个离线 HTML 文件，按 16∶9 分页。讲解时，原图、公式和关键数字可以放在同一页。你可以用方向键翻页，点开原图看细节，课后导出整套 PDF。
+我把在中国一级市场多年撰写商业计划书的经验用在了学术汇报上。每页先讲清一个问题，再把原图、公式和关键数字放在一起，方便听众核对结论。
 
-**English**　
-This skill is based on years of personal experience in writing business plans for China's primary market. It can help you create a webpage that is both professional enough for academic use and concise like a mature business plan. There's a link at the bottom of the page to export it as a PDF for convenience.
-Teaching Web Slides is a Codex skill for classes and research seminars. It turns papers, PowerPoint decks, or lecture notes into a single, offline 16:9 HTML presentation. Keep the original figure beside the equation and key results. Use the arrow keys to present, click a figure to zoom in, and export the slides as a PDF for your class.
+这个 Codex Skill 能把论文 PDF、PPT 或讲义做成中英文课件。每个语言版本都是一个可离线打开的 16∶9 网页。用方向键翻页，点击原图查看细节，或从底栏导出整套 PDF。
+
+I built this Codex skill for economics and finance seminars, drawing on years of writing business plans for companies raising capital in China. Each slide pairs a claim with the figure, equation or estimate an audience needs to assess it.
+
+Start with a paper, a PowerPoint deck or lecture notes. The skill produces a standalone 16:9 HTML file in Chinese or English. Use the arrow keys to present, click a figure to enlarge it, or export the deck as a PDF from the footer.
 
 ## 两页案例 · Two-slide demo
 
-**跨阶层的友谊与向上流动**　|　Cross-class friendships and upward mobility
+Chetty 等人研究了美国不同邮区的跨阶层友谊和收入流动。中英文版使用同一张原图、同一组数据和相同的比较口径。
 
-[查看 PDF · View PDF](examples/social-capital/slides.pdf)　·　[离线网页 · HTML file](examples/social-capital/slides.html)　·　[源稿 · Source](examples/social-capital/lesson.json)
+Chetty and coauthors compare U.S. ZIP codes to study how friendships across class lines relate to upward mobility. Both versions use the original figure and the same income-rank comparison.
 
-**第 1 页　封面 · Cover**
+### 中文版 · 跨阶层的友谊与向上流动
 
-![《跨阶层的友谊与向上流动》封面，含论文原题和汇报日期。Cover with the original paper title and presentation date.](examples/social-capital/cover.png)
+[中文网页](examples/social-capital/slides.html) · [中文源稿](examples/social-capital/lesson.json)
 
-**第 2 页　社区比较 · Comparing neighborhoods**
+![中文版第 1 页。跨阶层的友谊与向上流动，含论文原题、作者和汇报日期。](examples/social-capital/cover.png)
 
-![Chetty 等人的图 6、经济连接度算例与成年收入排名比较。Figure 6, a worked example of economic connectedness, and a comparison of adult income ranks.](examples/social-capital/evidence.png)
+![中文版第 2 页。图 6 展示美国邮区的经济连接度和收入流动，并解释成年收入排名相差约 11 个百分位点的比较。](examples/social-capital/evidence.png)
 
-用电脑浏览器打开下载的 HTML，按 **→** 翻页。点击散点图放大，按 **Esc** 返回。底栏可换色、编辑文字和导出 PDF。
+### English · Cross-class friendships and upward mobility
 
-Download the HTML file and open it in a desktop browser. Press **→** to move from the cover to the chart. Click the scatterplot to enlarge it and press **Esc** to return. The footer lets you switch themes, edit text, and export a PDF.
+[English slides](examples/social-capital/slides-en.html) · [English source](examples/social-capital/lesson-en.json)
+
+![English slide 1. Cross-class friendships and upward mobility, with the original paper title, authors and presentation date.](examples/social-capital/cover-en.png)
+
+![English slide 2. Figure 6 and the 11-percentile-point difference in mean adult income rank between ZIP codes at the 90th and 10th percentiles of economic connectedness.](examples/social-capital/evidence-en.png)
+
+下载 HTML 后用电脑浏览器打开。按 **→** 翻页，点击图表放大，按 **Esc** 返回。底栏可换色、编辑文字和导出 PDF。
+
+Download either HTML file and open it in a desktop browser. Press **→** to advance, click the chart to enlarge it and press **Esc** to return. The footer lets you change the theme, edit text and export a PDF.
 
 ## 试用 · Try it
 
-低密度版每页讲一个问题，中密度版适合并排比较多项结果。
+低密度版每页集中讲一个问题，中密度版适合并排比较多个结果。未指定密度时，Skill 会先询问。
 
-Choose low density for one question per slide or medium density to compare several findings side by side.
+Choose low density to explain one comparison at a time or medium density to compare several results side by side. The skill asks for a preference if you omit it.
 
-> 用 $teaching-web-slides 把这篇论文做成两页低密度课件。第一页放标题和汇报日期，第二页保留一幅原图，用一个算例讲清指标，再解释主要发现。
+> 用 `$finance-academic-webslides` 把这篇论文做成两页低密度中文课件。第一页放标题和汇报日期。第二页保留一幅原图，用算例讲清指标，再解释主要发现。
 
-> Use $teaching-web-slides to make two low-density slides from this paper. Put the title and presentation date on the cover. On slide two, keep one original figure, work through the measure with a numerical example, and explain the main finding.
+> Use `$finance-academic-webslides` to make two low-density slides in English. Put the title and presentation date on the cover. On the second slide, keep one original figure, explain the measure with a worked example and interpret the main comparison.
 
 ## 图源 · Attribution
 
 Raj Chetty et al. (2022). [Social capital I: measurement and associations with economic mobility](https://doi.org/10.1038/s41586-022-04996-4). *Nature* 608, 108–121. [Figure 6](https://www.nature.com/articles/s41586-022-04996-4/figures/6) © The Author(s) 2022, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-图 6 从[论文第 119 页](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=12)截取并转为 PNG，保留原始坐标、颜色和图例。0.69 和 11 个百分位来自[第 115 页](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=8)的邮区分析。40% 为算例假设值。
+图 6 从[论文第 119 页](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=12)截取并转为 PNG，保留原始坐标、颜色和图例。相关系数 0.69 和约 11 个百分位点的差距来自[第 115 页的邮区分析](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=8)。40% 是课堂算例的假设值。
 
-Figure 6 was cropped from [page 119](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=12) and rendered as a PNG with the original axes, colors, and legend. The correlation of 0.69 and the 11-percentile-point gap come from the [ZIP code analysis on page 115](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=8). The 40% share is an illustrative input.
+Figure 6 was cropped from [page 119](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=12) and rendered as a PNG with the original axes, colors and legend. The correlation of 0.69 and the gap of about 11 percentile points come from the [ZIP code analysis on page 115](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=8). The 40% share is an illustrative input.

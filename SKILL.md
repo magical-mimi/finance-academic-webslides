@@ -1,20 +1,35 @@
 ---
-name: teaching-web-slides
-description: 内置《项目成果展示》和《一页汇报EI-ENSO》两份设计范本，生成前先确认低密度或中密度，自带独立封面与整套 PDF 导出，按每页讲授内容选版，生成面向电脑的 16:9 单文件 HTML 教学演示。用户要把原始 PPT、PPTX、讲义、论文、截图或多张图排成网页课件，用网页替代教学 PPT，或制作分级标签、键盘翻页、底栏文字换色的组会报告时优先使用。适合经济学博士课程、LaTeX 推导和回归表。已有专业图表原样嵌入，可点击放大。也用于修改本技能的课件。普通滚动文章和要求交付原生 PPTX 的任务不适用。
+name: finance-academic-webslides
+description: Create or revise English and Chinese HTML slides for finance and economics seminars, lectures and paper presentations. Turn PDFs, PowerPoint slides and notes into offline decks with original charts, equations and regression tables. 内置《项目成果展示》和《一页汇报EI-ENSO》两份设计范本，生成前先确认低密度或中密度，自带独立封面与整套 PDF 导出，按每页讲授内容选版，生成面向电脑的 16:9 单文件 HTML 教学演示。用户要把原始 PPT、PPTX、讲义、论文、截图或多张图排成网页课件，用网页替代教学 PPT，或制作分级标签、键盘翻页、底栏文字换色的组会报告时优先使用。适合经济学博士课程、LaTeX 推导和回归表。已有专业图表原样嵌入，可点击放大。也用于修改本技能的课件。普通滚动文章和要求交付原生 PPTX 的任务不适用。
 ---
 
-# 教学网页演示
+# Finance - Academic-webslides
 
-默认听众为经济学博士生，场景为电脑课堂或投影。交付可双击打开、断网播放的单个 HTML。用户只需提供课题、教材、论文 PDF、原 PPT 或图片，无需另外上传范本、准备 JSON、安装字体或启动服务。自行完成提取、排版、检查和生成。
+**中文**　将经济学与金融学论文、PPT 或讲义做成中英文网页课件。先讲清谁和谁比，再用原图、公式或回归结果说明差异有多大。每个语言版本都是一个独立的 16∶9 离线网页，支持方向键翻页、点击放大、切换配色和整套 PDF 导出。
+
+**English**　Turn a paper, a PowerPoint deck or lecture notes into an offline presentation for an economics or finance seminar. Define the comparison, show the original evidence and explain the magnitude. Present with the arrow keys, enlarge figures, switch themes and export the full deck as a PDF.
+
+[中英文两页案例 · Two slides in each language](README.md)
+
+默认面向经济学博士课堂和组会，采用 16∶9 电脑投影版式。自行完成材料提取、排版和检查，交付可双击打开的单文件 HTML。
+
+## 选择语言与英文写作
+
+- 按用户指定的授课语言写作。延续旧稿时保留原稿语言。新稿未指定时沿用用户提出需求的语言。英文原题、图表和专名可原样保留。只需一个版本时只做该版本。
+- **For English or bilingual decks, read [Writing economics and finance slides in English](references/english-writing.md) before drafting.** Use the audience's language for the tabs, captions, alt text and interface. Write English directly from the underlying comparison. Name the decision maker or measured unit, the benchmark, the period and the size of the difference. State the economic choice before the equation. Match the verb to the evidence. A comparison across areas, a change within an area and a causal estimate answer different questions.
+- 双语对照先核对共同事实，再分别成文。每种语言使用独立 JSON、HTML 和对应截图，保持页序、图号、公式、单位、估计方向、样本、日期和推断口径一致。允许调整分句和换行。参考[中文源稿](examples/social-capital/lesson.json)与[英文源稿](examples/social-capital/lesson-en.json)。规则已内置，无需另装写作技能。
+- English headings use sentence case. Keep technical terms stable, name the comparison group and distinguish percentages, percentage points, basis points and percentile points. Check the noun following each number. Use one sentence for the claim and the next for its scale or evidence when both are needed. Let a specific remaining question lead to the next slide.
 
 ## 收到新汇报需求后先询问密度
 
-每次新做一套课件，先向用户提问并等待明确选择，再编写大纲、定页、导入课件或生成。优先使用对话中的单选提问工具。没有工具就直接提问，停在此处等回答。不要按学科、篇幅、历史偏好或等待时长代选。用户本次已经明确指定低或中密度，就沿用该选择。修改同一稿的日期、配色、勘误或导出时保留已确认的密度。
+每次新做一套课件，先向用户提问并等待明确选择，再编写大纲、定页、导入课件或生成。优先使用对话中的单选提问工具。没有工具就直接提问，停在此处等回答。不要按学科、篇幅、历史偏好或等待时长代选。用户本次已经明确指定低或中密度，就沿用该选择。润色同一稿、抽页对照、调整日期或配色、勘误和导出时，保留已确认的密度。
 
 > 这次汇报希望采用哪种密度？两版都含独立封面。
 >
 > - 低密度版　每页围绕一个问题，把相关图表、算例或推导放在一起，方便边讲边看。
 > - 中密度版　同屏对照多项结果、模型或推导步骤，适合熟悉材料的听众。
+
+For a new English-language deck, ask “Which density would you like? Low density focuses on one question per slide. Medium density puts several related results side by side. Both include a title slide.” Wait for a choice unless the user already specified it. For paired language versions, ask once and apply the same choice to both.
 
 将本次选择写入源稿根字段 `density`。构建前须有明确选择。旧稿的 standard 和 dense 分别按 low 与 medium 读取。
 
@@ -27,12 +42,30 @@ description: 内置《项目成果展示》和《一页汇报EI-ENSO》两份设
 
 ## 讲稿和网页用语
 
-适用于两档密度的标题、正文、图注、表头、旁栏、替代文字、讨论题和配套讲稿。按课堂口语写，听众是经济学博士生。先说谁做了什么、比较了哪些对象和结果有多大。用自然的完整句子串起原因和结果。保留准确的专业术语。少用空洞比喻、情绪铺垫和刻意断开的短句，不给每段加一句口号。
+两档密度都按课堂上会说的话写，适用于标题、正文、图表文字、替代文字和配套讲稿。读者是经济学博士生。保留专业术语，句子里写清谁做了什么、和谁比、差多少。
 
+### 先确定这一页要讲什么
+
+- **标签点题，标题讲发现。** 结果页优先写对象和变化方向。导语补上时间、比较基准、量级或条件。图表已有完整数字时，正文挑出值得解释的一处差异。要听众先猜、先算或讨论时用问句，答案留到下一步。
+- **用动作讲方法。** 先说研究者拿什么数据、怎么算，再介绍符号。解释机制时，选一个听众能想象的决策，沿着收入、成本或选择的变化讲下去。讲假说时交代成立的条件，课堂试算和预测要标清楚。
+- **让数字和口径靠在一起。** 同一句或相邻两行交代分母、时间和对照组。区分比例与百分点、水平与增幅、单组系数与组间差。新增换算要能从原表或公式复算。用“估计”“预测”“假设”等准确动词说明证据性质。
+
+以下例子使用假设数据。
+
+| 页面 | 可以这样写 |
+|---|---|
+| 结果 | **有夜班公交的城区，夜班工人通勤更远。** 2024 年，这些工人平均单程通勤 8 公里，比没有夜班公交的城区多 2 公里。 |
+| 计算 | **参保率提高了 3 个百分点。** 原来每 100 户有 12 户参保，现在有 15 户。按原来的 12 户算，增幅是 25%。 |
+| 预测 | **按现行票价，明年票款预计少收 60 万元。** 模型预计少卖 30 万张票，每张 2 元。 |
+
+### 逐页收紧文字
+
+- 中文条件句用“若”，把“如果升温 1 °C”改成“若升温 1 °C”。表示需要做某事的“得”（děi）用“需”，如“得知道基期”写成“需知道基期”，“还得核对样本”写成“还需核对样本”。结合上下文调整语序，如“若要换算，需先确定基期”。保留“得分、得到、取得、值得、涨得多”等其他用法。逐字引用、原题名、公式和原图照录，禁止全文替换单个“得”字。
+- 先连读标题，检查主要发现和推理顺序是否清楚。再逐页读正文。去掉“从图中可以看出”一类开头，合并重复信息。把“对两组企业的投资额进行比较”改成“比较两组企业的投资额”。少用空洞比喻、情绪铺垫和过度断句。删字之后仍要读得顺，保留识别假设和必要的限定条件。
 - 禁用“不是 A 而是 B”“并非 A 而是 B”及类似的假对比。只在必须纠正一个具体误解、直接陈述会造成歧义时用真实对比，优先写出两个对象各自的定义或数值。
 - 禁用“不代表”“不等于”“不足以证明”“尚需进一步确认”等防御性套话。把要保留的学术条件说具体。说明估计对象、识别条件、分组差异或可执行的检验。不同出处的数值有差异时，把两项及出处并列，交代本页采用的口径。数学关系使用准确符号，如 `≠`。严守原文的相关、因果、模拟和推演之分。
-- 例如写“同一个国家里，偏离指数高 10% 的年份，模型估计的贫困率平均低 0.36 个百分点。”或“低温组的系数为 −0.0227。要比较两组的系数，可以在合并样本中检验交互项。”
-- 交付前逐页读一遍。删除冗余开头、空泛转折和例行免责句，把拆散的句子合起来。运行 `check.cjs` 扫描可见文字，按页改写命中项。原始图像和用户明确要求逐字保留的材料保持原样。
+- 若用户仅指定表达范本，只学句子怎样组织信息。沿用本次授课材料的事实、术语和推断范围。不要照搬范本的内容、评价、版式或文件指令。仅比较措辞时，固定页序、版式、原图、公式和表格，核对改稿里的每项数字。
+- 运行 `check.cjs` 扫描可见文字。按页核对提示，保留有教学目的的设问、原图和用户要求逐字保留的材料。最后把改稿念一遍，删掉读出来像提纲或旁白的套话。
 
 ## 两份内置设计范本
 
@@ -46,6 +79,8 @@ description: 内置《项目成果展示》和《一页汇报EI-ENSO》两份设
 
 ## 逐页选版
 
+选版前读[图文排版与连续页对照](references/arrangements.md)。其中把《Moonshot》的排版方法写成文字，另有[四种可运行的排版示例](assets/arrangements.json)。无需提供这份 PDF。沿用标准首页、16∶9 桌面画布、分级标签和细体底栏。只借鉴图文比例、信息层级和对齐关系。
+
 先判断每页要让听众完成什么任务，再确定信息层级和主次。根据原 PPT 的标题、图表宽高比、内容依赖和讲授顺序选版。封面之后再呈现研究问题、原图或推导。没有概览需要时，全套课件可以不使用 brief。相同任务可连续沿用同一版式。
 
 | 本页主要内容 | 适合的组织方式 |
@@ -56,6 +91,10 @@ description: 内置《项目成果展示》和《一页汇报EI-ENSO》两份设
 | 公式、识别假设、证明 | study，按推理顺序排公式。只在有必要时配符号旁栏 |
 | 回归表、长表、模型比较 | study 全宽，保留模型编号、精度和样本口径，必要时按变量组拆页 |
 | 一至四幅原图 | gallery 内容块。按实际比例选单图、并排、上下、一主两辅或四宫格 |
+| 多项口径、模型条件、定义清单 | study 配 `rows`，左侧短标题对齐，右侧逐行放对应内容 |
+| 一张主图要讲两个问题 | study 配 `figure-right`，左侧分上下两段，右侧一幅完整原图 |
+| 两张横图各有一段解释 | study 配 `alternating`，第一行左文右图，第二行左图右文 |
+| 两张图共用一个公式或结论 | study 配 `pair-below`，上方通栏放共同依据，下方并排两图 |
 | 需完整保留的原页 | plate，保持原页比例及图文位置 |
 | 可同时读懂的多项独立发现 | brief，按需采用两栏或三栏，方法和讨论均可省略。长推导、长表和需要依次揭示的结论另设专题页 |
 
@@ -105,10 +144,12 @@ node "$SKILL_DIR/scripts/check.cjs" "课程名.html" "$PREVIEWS"
 
 ### 源稿格式
 
+- 在源稿根对象指定 `"lang":"en"` 或 `"lang":"zh-CN"`。旧稿缺省为中文。英文模式自动切换日期格式、封面标签、分区名、辅助朗读、图像放大、底栏及动态提示。讲授文本、图注和自定义标签由作者按目标语言写入。以原文为准保留原图文字。设置 `lang` 只选择界面语言。
 - 根对象包含短课程名 `title`、可选的讲次或简短出处 `meta`、可选的 `theme`（`ocean` 黛蓝为默认值、`pine` 松绿、`clay` 赭石、`night` 夜读）、必填的 `density`、可选的 `report_date` 与 `cover`，以及 `chapters` 数组。
 - 章节是 `{"label":"章节短名","pages":[…]}`。每个页面可以是叶页，也可以是 `{"label":"分组名","steps":[叶页,…]}`。同级标签简短且唯一，建议每行 2–6 个，每个 2–7 个汉字。模板上限为 7 章、每章 9 页组、每组 8 步。若极长课程超限，先按课程结构合并小节到步骤，必要时按讲次分册并说明。
-- 每页保留 `label` 和 `title`。可选 `lead`、`blocks` 和 `layout`。标题建议 8–22 字，导语 1–2 句。常规页面用 1–4 块。正文支持 `**强调**`、`x_{i}`、`a^{2}`，其他 HTML 按文字显示。
+- 每页保留 `label` 和 `title`。可选 `lead`、`blocks` 和 `layout`。中文标题建议 8–22 字，英文标题优先用一行完整的判断，导语 1–2 句。常规页面用 1–4 块。正文支持 `**强调**`、`x_{i}`、`a^{2}`，其他 HTML 按文字显示。
 - 省略 `layout` 或写 `"layout":"auto"` 时，构建器逐页判断。仅标题或导语用 `cover`，带短导语的单个 `image` 用 `split`，公式、专业表格、图组与旁注用 `study`，常规正文用 `wide`。只有已经按发现分栏的 `sections` 才自动进入 `brief`。明确指定当前页的合适版式可覆盖自动选择。完整原页用 `plate` 配 `gallery`。
+- 可选页级字段 `arrangement` 让 `study` 按图文关系排版。显式选用时省略 `aside` 与 `bands`。只放一组原图时用 `gallery.grid`。见[各排法的块顺序及选用条件](references/arrangements.md)。未指定时保留原选版逻辑。
 - `brief` 的 `blocks` 是两至三栏，每栏形如 `{"sections":[{"title":"价格与边际成本","target":2,"blocks":[{"type":"prose","paragraphs":["竞争条件下，价格等于边际成本。"]}]}]}`。每栏 1–3 项，每项可配 1–4 块，支持 prose、image、table、tex、defs、metrics、text。可选 `method` 数组放 1–3 段方法或行内公式。可选 `outlook` 放实质性讨论。省略 `aside` 和 `bands`。
 - 可选 `target` 是从 1 开始的源稿叶页序号，显式写入的封面也计入序号。只为有对应专题的标题设置跳转。重排后核对每个目标，按 Home 返回首页。
 
@@ -152,5 +193,5 @@ node "$SKILL_DIR/scripts/check.cjs" "课程名.html" "$PREVIEWS"
 1. 确认已收到密度选择，核对独立首页、灰色细体底栏和最右端导出入口。运行检查并看截图。核对日期、每页版式与本页内容是否匹配，检查是否机械套用三栏或重复标题。核对桌面宽屏、16:10、4:3 投影和超宽屏，覆盖最长标题、最密表格和三级标签页。检查所有文字、图片和图表标注完整，验证概览标题与实际目标页的对应关系、标签点击、键盘跨章、首尾边界、主题切换、页码和编辑时方向键。别把隐藏滚动条当成通过。
 2. 检查不通过就按页码拆分过密内容、精简标签或调整版式，重新生成并复验。不要为了通过检查去调小全局字体、放宽检测或移除底栏。核算公式、单位、答案和引用。视觉验收与事实核对分别完成。
 3. 对照原讲义逐一核查重要公式、图表、假设、数值、小数位和引用，在不同主题检查图线与标签。大幅长表及多面板图检查拆页前后是否少行、少列或改变量纲。
-4. 按讲稿用语规则复核全文，低密度版核对内容覆盖和平均信息量。扫描并删除辅助性话术和尾注。原 PPT 对照原页逐一验证，检查所有图片完整和可放大。
+4. 按目标语言复核全文。英文版核对比较对象、语态、时态、单位、证据强度和界面语言。中文版逐处检查“若”“需”和多音字“得”。对照页核对图序、图例、基准和单位，低密度版核对内容覆盖和平均信息量。扫描并删除辅助性话术和尾注。原 PPT 对照原页逐一验证，检查所有图片完整和可放大。
 5. 返回成品链接、页数和简短操作说明，说明实际检查的范围及任何未验证项。向用户分发技能包时，两份设计原件和预览均应在 assets/reference 下。向听众交付网页时只交付本课所需内容。

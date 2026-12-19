@@ -1,0 +1,54 @@
+{
+  "title": "Social capital and mobility",
+  "meta": "Raj Chetty et al.　·　Nature 608, 108–121 (2022)　·　CC BY 4.0",
+  "report_date": "2026-12-19",
+  "theme": "ocean",
+  "density": "low",
+  "chapters": [
+    {
+      "label": "Economics seminar",
+      "pages": [
+        {
+          "label": "Cover",
+          "layout": "cover",
+          "title": "Cross-class friendships and upward mobility",
+          "lead": "Social capital I: measurement and associations with economic mobility"
+        },
+        {
+          "label": "ZIP codes",
+          "layout": "study",
+          "title": "Children from low-income families reach higher income ranks in better-connected areas",
+          "lead": "For children from low-income families, mean adult household income rank was about **11 percentile points** higher in ZIP codes at the 90th percentile of economic connectedness than in those at the 10th.",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "fig-6.png",
+              "surface": "white",
+              "label": "Figure 6  ·  Median household income and economic connectedness by ZIP code",
+              "alt": "Chetty et al. (2022), Figure 6. Each dot is a ZIP code. Blue denotes higher predicted adult household income ranks and red denotes lower ranks. The axes show median household income and economic connectedness."
+            }
+          ],
+          "aside": [
+            {
+              "type": "tex",
+              "label": "Economic connectedness",
+              "latex": "\\mathrm{EC}=2\\times 0.40=0.80",
+              "text": "For each resident in the lower half of the socioeconomic distribution, find the share of friends in the upper half. If that share averages 40%, the index is 0.80."
+            },
+            {
+              "type": "text",
+              "label": "Adult income rank",
+              "text": "Each dot is a ZIP code. Blue indicates a higher predicted household income rank for adults born in 1978–83 to parents at the 25th percentile of the U.S. income distribution."
+            },
+            {
+              "type": "text",
+              "label": "Areas with similar incomes",
+              "text": "Among ZIP codes with similar median incomes, blue dots cluster higher on the graph. Across all ZIP codes, connectedness and upward mobility have a correlation of **0.69**."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "lang": "en"
+}

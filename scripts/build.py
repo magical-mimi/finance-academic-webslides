@@ -9,9 +9,10 @@ from pathlib import Path
 from datetime import date
 
 from figures import chart
+from interface import interface, slide_date
 from typeset import placeholder, typeset
 from reference import colors, summary_colors
-from layouts import choose, ACADEMIC
+from layouts import choose, check_arrangement, ACADEMIC
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 DEFAULT_REFERENCE = ASSETS / "reference" / "项目成果展示.html"
@@ -102,7 +103,7 @@ def regression(b):
     return out+'</table>'
 
 
-def visual(spec,root):
+def visual(spec,root,en=False):
     fields(spec,'type label src alt surface')
     path=(root/spec['src']).resolve()
     if root not in path.parents or not path.is_file():
@@ -115,11 +116,12 @@ def visual(spec,root):
         raise ValueError('surface 可选 paper、white、dark')
     data=base64.b64encode(path.read_bytes()).decode('ascii')
     alt=esc(spec['alt'],380)
-    return (f'<button type="button" class="visual {surface}" aria-label="放大图像 · {alt}" aria-haspopup="dialog">'
+    zoom='Enlarge image' if en else '放大图像'
+    return (f'<button type="button" class="visual {surface}" aria-label="{zoom} · {alt}" aria-haspopup="dialog">'
             f'<img src="data:image/{mime};base64,{data}" alt="{alt}"></button>')
 
 
-def gallery(b,root):
+def gallery(b,root,en=False):
     items=seq(b['items'],1,4,'图片组')
     grid=b.get('grid',{1:'solo',2:'pair',3:'trio',4:'quad'}[len(items)])
     counts={'solo':1,'pair':2,'stack':2,'trio':3,'feature':3,'quad':4}
@@ -128,12 +130,12 @@ def gallery(b,root):
     out=f'<div class="plates {grid}">'
     for item in items:
         fields(item,'label src alt surface')
-        name=edit('figcaption',item['label'],36) if item.get('label') else ''
-        out+='<figure>'+name+visual(item,root)+'</figure>'
+        name=edit('figcaption',item['label'],62 if en else 36) if item.get('label') else ''
+        out+='<figure>'+name+visual(item,root,en)+'</figure>'
     return out+'</div>'
 
 
-def block(b, root, compact=False):
+def block(b, root, compact=False, en=False):
     kind = b["type"]
     spec = {"flow": "items", "compare": "items", "metrics": "items",
             "formula": "expr text", "text": "text", "table": "headers rows",
@@ -144,7 +146,7 @@ def block(b, root, compact=False):
     if kind not in spec:
         raise ValueError(f"不支持的内容块 {kind}")
     fields(b, "type label " + spec[kind])
-    out = edit("h2", b["label"], 48, "caption") if b.get("label") else ""
+    out = edit("h2", b["label"], 90 if en else 48, "caption") if b.get("label") else ""
     if kind in ("flow", "compare", "metrics"):
         items = seq(b["items"], 2, {"flow": 4, "compare": 3, "metrics": 5}[kind], kind)
         out += '<div class="columns">'
@@ -168,7 +170,7 @@ def block(b, root, compact=False):
     elif kind == "regression":
         out+=regression(b)
     elif kind in ("event","line"):
-        out+=chart(b,compact)
+        out+=chart(b,compact,en)
     elif kind == "formula":
         out += edit("div", b["expr"], 112, "math")
         if b.get("text"):
@@ -198,17 +200,17 @@ def block(b, root, compact=False):
     elif kind == "prose":
         out+=''.join(edit('p',line,260) for line in seq(b['paragraphs'],1,8,'段落'))
     elif kind == "image":
-        out+=visual(b,root)
+        out+=visual(b,root,en)
     elif kind == "gallery":
-        out+=gallery(b,root)
+        out+=gallery(b,root,en)
     return f'<section class="block {kind}">{out}</section>'
 
 
-def section_name(name):
-    return '<span class="section-name">' + esc(name,4) + '</span>'
+def section_name(name,en=False):
+    return '<span class="section-name">' + esc(name,12 if en else 4) + '</span>'
 
 
-def date_line(value):
+def date_line(value,en=False):
     """A date fixed at build time. An explicit null omits the line."""
     if value is None:
         return ''
@@ -218,12 +220,12 @@ def date_line(value):
             raise ValueError
     except (TypeError,ValueError):
         raise ValueError('report_date 请用 YYYY-MM-DD 或 null') from None
-    shown = f'{when.year} 年 {when.month} 月 {when.day} 日'
-    return ('<div class="report-date"><span>汇报日期</span>'
+    label, shown = slide_date(when, en)
+    return (f'<div class="report-date"><span>{label}</span>'
             f'<span data-edit>{shown}</span></div>')
 
 
-def overview(page,root,number,stamp,offset):
+def overview(page,root,number,stamp,offset,en=False):
     """One landscape research summary. Each column contains one or more findings."""
     fields(page,'layout title lead label method blocks outlook')
     intro=edit('h1',page['title'],105)
@@ -233,7 +235,7 @@ def overview(page,root,number,stamp,offset):
     methods = ''
     if method:
         items = ''.join(edit('div', v, 170, 'method-item') for v in method)
-        methods = '<div class="method">' + section_name('方法') + items + '</div>'
+        methods = '<div class="method">' + section_name('Method' if en else '方法',en) + items + '</div>'
     cols=seq(page['blocks'],2,3,'一页汇报的分栏')
     body=''
     n=0
@@ -243,7 +245,7 @@ def overview(page,root,number,stamp,offset):
         for item in seq(col['sections'],1,3,'每栏的发现'):
             fields(item,'title target blocks')
             n+=1
-            heading=edit('span',item['title'],48)
+            heading=edit('span',item['title'],80 if en else 48)
             if 'target' in item:
                 target=item['target']
                 if type(target) is not int or target<1 or target+offset==number:
@@ -254,18 +256,19 @@ def overview(page,root,number,stamp,offset):
             for part in seq(item['blocks'],1,4,'每项发现的内容'):
                 if part['type'] not in ('prose','image','defs','metrics','table','tex','text'):
                     raise ValueError('概览栏内使用 prose、image、defs、metrics、table、tex 或 text。长表和组图可跳转到专题页')
-                body+=block(part,root,True)
+                body+=block(part,root,True,en)
             body+='</section>'
         body+='</div>'
-    outlook=('<div class="implication">'+section_name('讨论')+edit('p',page['outlook'],180)+'</div>'
+    outlook=('<div class="implication">'+section_name('Discussion' if en else '讨论',en)+edit('p',page['outlook'],180)+'</div>'
              if page.get('outlook') else '')
     return (f'<article data-page="{number}" class="brief" tabindex="-1"><div class="story">'
-            '<div class="intro">'+section_name('背景')+'<div>'+intro+'</div>'+stamp+'</div>'
-            + methods + '<div class="findings">'+section_name('结论')+body+'</div>'+outlook+'</div></article>')
+            '<div class="intro">'+section_name('Context' if en else '背景',en)+'<div>'+intro+'</div>'+stamp+'</div>'
+            + methods + '<div class="findings">'+section_name('Findings' if en else '结论',en)+body+'</div>'+outlook+'</div></article>')
 
 
-def leaf(page, root, number, stamp="", offset=0):
+def leaf(page, root, number, stamp="", offset=0, en=False):
     layout = choose(page)
+    arrangement = check_arrangement(page, layout)
     if layout == 'cover':
         fields(page, 'layout title lead label blocks')
         if page.get('blocks', []) != []:
@@ -275,8 +278,8 @@ def leaf(page, root, number, stamp="", offset=0):
         return (f'<article data-page="{number}" class="cover" tabindex="-1"><div class="story">'
                 f'<div class="intro">{heading}{lead}{stamp}</div></div></article>')
     if layout=='brief':
-        return overview(page,root,number,stamp,offset)
-    fields(page, "label title lead layout blocks aside note bands")
+        return overview(page,root,number,stamp,offset,en)
+    fields(page, "label title lead layout blocks aside note bands arrangement")
     has_gallery=any(isinstance(b,dict) and b.get('type')=='gallery' for b in page['blocks'])
     if has_gallery and (len(page['blocks'])!=1 or 'aside' in page or page['blocks'][0].get('label')):
         raise ValueError('gallery 单独占主区。标题放在页面 title，分图短名放在 items')
@@ -300,7 +303,7 @@ def leaf(page, root, number, stamp="", offset=0):
     if stamp:
         intro = intro + stamp if layout == "split" else stamp + intro
     compact="aside" in page
-    center=''.join(block(b,root,compact) for b in seq(page["blocks"],1,4,"内容块"))
+    center=''.join(block(b,root,compact,en) for b in seq(page["blocks"],1,4,"内容块"))
     primary=f'<div class="blocks">{center}</div>'
     if compact:
         others=seq(page["aside"],1,3,"旁注块")
@@ -308,24 +311,26 @@ def leaf(page, root, number, stamp="", offset=0):
             raise ValueError('旁注支持 text、prose、defs、formula、tex、table')
         if any(b['type']=='table' and (len(b['headers'])>4 or len(b['rows'])>6) for b in others):
             raise ValueError('旁栏只放至多 4 列、6 行的小表，长表移到主区')
-        sidebar=''.join(block(b,root,True) for b in others)
+        sidebar=''.join(block(b,root,True,en) for b in others)
         primary=f'<div class="study-grid">{primary}<aside>{sidebar}</aside></div>'
     if 'bands' in page:
         if layout not in ('wide','study'):
             raise ValueError('分区名 bands 适用于 study 或 wide')
         top,bottom=seq(page['bands'],2,2,'分区名')
-        intro=section_name(top)+intro
-        primary=section_name(bottom)+primary
+        intro=section_name(top,en)+intro
+        primary=section_name(bottom,en)+primary
         layout+=' banded'
     if layout.startswith(('wide','study')):
         primary='<div class="evidence">'+primary+'</div>'
     if has_gallery:
         layout += " illustrated"
+    if arrangement:
+        layout += ' arranged ' + arrangement
     return (f'<article data-page="{number}" class="{layout}" tabindex="-1">'
             f'<div class="story"><div class="intro">{intro}</div>{primary}</div></article>')
 
 
-def prepare_cover(data):
+def prepare_cover(data,en=False):
     """Keep authored covers. Adding a cover must not retarget source links."""
     chapters = seq(data['chapters'], 1, 7, '章节')
     first = chapters[0]
@@ -338,7 +343,8 @@ def prepare_cover(data):
     if not data.get('cover', True) or choose(start) == 'cover':
         return chapters, False
     labels = {str(p['label']).strip() for p in entries}
-    name = next(s for s in ['首页','封面','题目'] + [f'首页 {i}' for i in range(1,10)] if s not in labels)
+    options = ['Cover', 'Title', 'Opening'] if en else ['首页','封面','题目']
+    name = next(s for s in options + [f'{options[0]} {i}' for i in range(1,10)] if s not in labels)
     cover = dict(label=name, title=data['title'], layout='cover')
     if data.get('meta'):
         cover['lead'] = data['meta']
@@ -346,14 +352,18 @@ def prepare_cover(data):
 
 
 def compile_lesson(data, root, reference=None):
-    fields(data, "title meta chapters theme report_date density cover")
-    stamp = date_line(data.get('report_date',date.today().isoformat()))
+    fields(data, "title meta chapters theme report_date density cover lang")
+    lang = data.get('lang','zh-CN')
+    if lang not in ('en', 'zh', 'zh-CN'):
+        raise ValueError('Use lang="en" or lang="zh-CN"')
+    en = lang == 'en'
+    stamp = date_line(data.get('report_date',date.today().isoformat()),en)
     density = data.get('density')
     if density in ('standard', 'dense'):  # prior explicit presets
         density = 'low' if density == 'standard' else 'medium'
     if density not in ('low','medium'):
         raise ValueError('请先询问用户并等待选择低密度或中密度，再指定 density 为 low 或 medium')
-    chapters, inserted = prepare_cover(data)
+    chapters, inserted = prepare_cover(data,en)
     title = esc(data["title"], 44)
     meta = f'<span class="meta">{esc(data["meta"], 105)}</span>' if data.get("meta") else ""
     theme = data.get("theme", "ocean")
@@ -363,11 +373,11 @@ def compile_lesson(data, root, reference=None):
 
     def level(nodes, depth=0, prefix="g"):
         nonlocal number
-        captions = ["章节", "本章页面", "讲解步骤"]
+        captions = ["Chapters", "Slides", "Steps"] if en else ["章节", "本章页面", "讲解步骤"]
         tabs, panels, labels = [], [], set()
         for idx, node in enumerate(seq(nodes, 1, [7, 9 + int(inserted and prefix=="g-1"), 8][depth], captions[depth]), 1):
             key = f"{prefix}-{idx}"
-            label = esc(node["label"], 26)
+            label = esc(node["label"], 34 if en else 26)
             if label in labels:
                 raise ValueError(f"同级标签重复 {label}")
             labels.add(label)
@@ -380,7 +390,7 @@ def compile_lesson(data, root, reference=None):
             else:
                 number += 1
                 try:
-                    content = leaf(node, root, number, stamp if number == 1 else "", int(inserted))
+                    content = leaf(node, root, number, stamp if number == 1 else "", int(inserted), en)
                 except (KeyError, ValueError, TypeError) as error:
                     raise ValueError(f"第 {number} 页「{label}」 {error}") from error
             panels.append(f'<div id="{key}" role="tabpanel" aria-labelledby="t{key}" hidden>{content}</div>')
@@ -396,8 +406,8 @@ def compile_lesson(data, root, reference=None):
     design = colors(reference or DEFAULT_REFERENCE) + summary_colors(SUMMARY_REFERENCE)
     tokens = {"TITLE": title, "THEME": theme, "DENSITY": density, "COVER": "on" if data.get("cover",True) else "off", "BODY": body,
               "STYLE": fonts + (ASSETS / "style.css").read_text(encoding="utf-8") + design,
-              "SCRIPT": (ASSETS / "deck.js").read_text(encoding="utf-8")}
-    shell = (ASSETS / "shell.html").read_text(encoding="utf-8")
+              "SCRIPT": interface((ASSETS / "deck.js").read_text(encoding="utf-8"),en)}
+    shell = interface((ASSETS / "shell.html").read_text(encoding="utf-8"),en)
     return re.sub(r"@@([A-Z]+)@@", lambda m: tokens[m[1]], shell), number
 
 

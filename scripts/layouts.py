@@ -8,6 +8,8 @@ def choose(page):
     requested = page.get('layout', 'auto')
     if requested != 'auto':
         return requested
+    if 'arrangement' in page:
+        return 'study'
     blocks = page.get('blocks', [])
     if not isinstance(blocks, list) or any(not isinstance(b, dict) for b in blocks):
         raise ValueError('blocks 应是内容块数组')
@@ -46,3 +48,34 @@ def image_placement(images, has_text):
             return 'feature'
         return 'trio'
     return 'quad'
+
+
+def check_arrangement(page, layout):
+    """Validate opt-in arrangements before emitting a class or constructing HTML."""
+    if 'arrangement' not in page:
+        return ''
+    name = page['arrangement']
+    if layout != 'study' or 'aside' in page or 'bands' in page:
+        raise ValueError('arrangement 仅用于 study，省略 aside 和 bands')
+    blocks = page.get('blocks')
+    if not isinstance(blocks, list) or any(not isinstance(b, dict) for b in blocks):
+        raise ValueError('arrangement 需要 blocks 内容块数组')
+    kinds = [b.get('type') for b in blocks]
+    content = ('prose', 'tex', 'defs', 'metrics', 'table')
+    if name == 'rows':
+        if not (2 <= len(blocks) <= 4 and all(
+                kind in content and isinstance(b.get('label'), str) and 1 <= len(b['label'].strip()) <= 8
+                for kind, b in zip(kinds, blocks))):
+            raise ValueError('rows 需要 2–4 个带 1–8 字短标题的文字、公式或短表块')
+    elif name == 'figure-right':
+        if len(kinds) != 3 or kinds[-1] != 'image' or any(k not in content for k in kinds[:2]):
+            raise ValueError('figure-right 依次放两块解读和一幅原图')
+    elif name == 'alternating':
+        if len(kinds) != 4 or kinds[1:3] != ['image', 'image'] or any(k not in content for k in (kinds[0], kinds[3])):
+            raise ValueError('alternating 依次放解读、原图、原图、解读')
+    elif name == 'pair-below':
+        if len(kinds) != 3 or kinds[0] not in content or kinds[1:] != ['image', 'image']:
+            raise ValueError('pair-below 依次放一块解读和两幅原图')
+    else:
+        raise ValueError('arrangement 可选 rows、figure-right、alternating 或 pair-below')
+    return name

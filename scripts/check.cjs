@@ -58,11 +58,21 @@ async function compareContent(browser,current,previous) {
 /* Check rendered lesson prose once, without touching images or the source files. */
 function reviewLanguage() {
   const errors = new Set(), attention = new Set();
+  // Flag likely modal 得 for review. Polyphonic words and quoted language require human judgment.
+  const modalBeforeAction = /(?<![获值取使懂记见赚所不赢])得(?=先|再|把|将|知道|了解|核对|计算|检验|确定|比较|区分|重新|考虑|估计|说明|控制|削减|满足|支付|提供|检查|分开|分清|分组|收集|合并)/u;
+  const modalAfterPause = /(?:^|[，。！？：]|还|也|就|都|则|仍|通常|往往)得(?!到|分|出|益|失|当|以|力|知|奖|票|名|数)\p{Script=Han}/u;
   const fields = document.querySelectorAll('.brand, .rail button,article :is(h1,h2,h3,p,th,td,dt,dd,figcaption,caption,.method-item,.jump,.section-name,.math,[data-edit],[data-fixed],img,svg text)');
   for (const el of fields) {
     const label = el.closest('article')?.dataset.page || '导航';
     const line = (el.getAttribute('alt') || el.textContent || '').replace(/[\s\u200b\u3000]/gu,'');
     if (!line) continue;
+    if (document.documentElement.lang==='en' && /^(?:it (?:is|should be) (?:important|worth|interesting) to (?:note|mention)|as (?:we )?can (?:see|be seen)|the (?:above|following) (?:chart|table|figure) shows)/i.test(el.textContent.trim()))
+      attention.add('Slide '+label+' can open with the comparison. Keep the figure or table number nearby.');
+    // Review generated prose in context. Never rewrite source titles, quotations or technical terms.
+    if (line.includes('如果'))
+      attention.add('第 '+label+' 页检查条件句，改用“若”。原题和逐字引文照录');
+    if (modalBeforeAction.test(line) || modalAfterPause.test(line))
+      attention.add('第 '+label+' 页核对“得”的读音，表示必要的 děi 改用“需”');
     const found = line.match(/不代表|不等于|不足以证明|尚需进一步确认|尚待进一步确认|还需进一步确认|仍需进一步确认|有待进一步证实|不能据此断言/u);
     if(found) errors.add('第 '+label+' 页含“'+found[0]+'”，请直接写明事实、适用条件或检验方法');
     if(/(?:并?不是|并非|不在于)[^。！？]{1,120}(?:而是|而在于)/u.test(line))
@@ -70,6 +80,18 @@ function reviewLanguage() {
     if(/(?:值得一提的是|众所周知|毋庸置疑|让我们一起|不禁让人|敲响了警钟|拨开迷雾)/u.test(line) ||
        /(?:[^。！？]{1,5}[。！？]){3}/u.test(line))
       attention.add('第 '+label+' 页检查空泛开场或过度断句');
+  }
+  // Editorial prompts only. A question can be deliberate, especially in class exercises.
+  const concise = el => (el?.textContent || '').replace(/[\s。！？!?，,、]/gu, '');
+  for (const slide of document.querySelectorAll('#stage article[data-page]:not(.cover)')) {
+    const title = concise(slide.querySelector('h1'));
+    const lead = slide.querySelector('.lead');
+    const label = '第 '+slide.dataset.page+' 页';
+    if (title.length >= 8 && concise(lead).startsWith(title))
+      attention.add(label+'导语重复标题，考虑改写为比较基准、量级或适用条件');
+    if ([...slide.querySelectorAll('p')].some(el =>
+        /^(?:从(?:图|表|上图|下图|上表|下表)[^，。！？]{0,12}?(?:中|里)?(?:我们)?可以(?:看出|看到)|(?:我们)?可以清楚地看到|通过以上分析(?:我们)?可以发现)/u.test(el.textContent.replace(/\s/gu,''))))
+      attention.add(label+'可直接说出图表中的发现，保留图号和比较对象');
   }
   return {errors:[...errors],attention:[...attention]};
 }
@@ -191,7 +213,13 @@ function measure() {
     results.push(...wording.errors);
     for (const message of wording.attention) console.warn(message);
     assert(['low','medium'].includes(await tab.locator('html').getAttribute('data-density')));
-    assert.equal(await tab.locator('footer .actions > #pdf:last-child').textContent(),'导出为 PDF');
+    const english = (await tab.locator('html').getAttribute('lang'))==='en';
+    assert.equal(await tab.locator('footer .actions > #pdf:last-child').textContent(),english?'Export PDF':'导出为 PDF');
+    if (english) {
+      assert.equal(await tab.locator('#edit').textContent(),'Edit text');
+      assert.equal(await tab.locator('#next').textContent(),'Next');
+      assert.equal(await tab.locator('#colors').textContent(),'Theme');
+    }
     if (await tab.locator('html').getAttribute('data-cover') !== 'off')
       assert(await tab.locator('article[data-page="1"].cover').count()===1,'找不到独立封面');
     const active = () => tab.locator('article:visible').getAttribute('data-page');

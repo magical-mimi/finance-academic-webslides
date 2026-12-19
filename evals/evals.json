@@ -1,5 +1,5 @@
 {
-  "skill_name": "teaching-web-slides",
+  "skill_name": "finance-academic-webslides",
   "evals": [
     {
       "id": 1,
@@ -55,6 +55,21 @@
         "图中有三个点估计和区间，零线清晰，基期与缺失期区别明确",
         "两列系数与标准误、样本 800、固定效应和控制变量设定完整",
         "结果明确属于教学构造，解释逐点区间并标明单位与聚类层级"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Use the Chetty et al. example to create two low-density slides in Chinese and two in English. Retain the original figure, cohort, parent rank, worked example and ZIP code comparison. Use December 19, 2026 on both covers.",
+      "expected_output": "Two offline decks and four 16:9 previews. Each pair has a cover and a figure page.",
+      "files": [
+        "examples/social-capital/lesson.json",
+        "examples/social-capital/fig-6.png"
+      ],
+      "assertions": [
+        "Both language versions use the same figure and keep the attribution.",
+        "English navigation, date, edit, zoom, theme and export controls use English.",
+        "The gap is about 11 percentile points in adult household income rank, comparing the 90th and 10th percentiles of ZIP code connectedness.",
+        "The correlation of 0.69 is across ZIP codes. The 40% share is an example. Claims remain descriptive."
       ]
     }
   ]

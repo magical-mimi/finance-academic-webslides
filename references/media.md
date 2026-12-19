@@ -8,6 +8,8 @@
 
 ## 图片排版
 
+先看[图文排版与连续页对照](arrangements.md)。多图若各需一段解读或共享推导，可用多个 `image` 配合页级 `arrangement`。仅需并列原图时，按下表用一个 `gallery` 块。
+
 参考 [可运行多图示例](../assets/gallery.json)。文件相对路径从 lesson.json 所在目录解析。图像嵌入最终 HTML，无需再附图片文件夹。每张图提供描述实际内容的 alt，显示名称 label 仅用于区分条件。surface 可取 paper、white、dark，透明图根据原始设计选底色。
 
 | 材料 | 选择 | 布局 |
