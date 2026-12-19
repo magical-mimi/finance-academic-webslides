@@ -1,0 +1,365 @@
+:root {
+  /* Scale type, without reducing the usable width of the 1600 × 900 canvas. */
+  --text-scale:.72; --footer-height:32px; --footer-ink:#686868; --footer-line:rgba(128,128,128,.20);
+  --paper:#f7f9fc; --panel:#fff; --ink:#151b24; --muted:#404958; --accent:#0a4796; --heading:#2b59a9; --mark:#913c23;
+  --line:#bbcde6; --tint:#f0f5fb; --shade:#e5effb; --frame:#dfe5ed;
+  --humanist:Optima,"Optima LT Pro",Candara,"Segoe UI",sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans:"HYQiHei-50S","汉仪旗黑-50S","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+[data-theme=pine] {
+  --heading:var(--accent);
+  --paper:#f8f7f2; --ink:#182e28; --muted:#506359; --accent:#145847; --mark:#a44928;
+  --line:#c4cfc3; --tint:#e8eee5; --shade:#d7e5d9; --frame:#dce2da;
+}
+[data-theme=clay] {
+  --heading:var(--accent);
+  --paper:#fcf6ed; --ink:#422b23; --muted:#71564a; --accent:#963b25; --mark:#4c622c;
+  --line:#dac4b0; --tint:#f4e7d7; --shade:#e7d1ba; --frame:#e7daca;
+}
+[data-theme=night] {
+  --heading:var(--accent);
+  color-scheme:dark; --panel:#192833; --footer-ink:#ababab; --footer-line:rgba(180,180,180,.20); --paper:#15232b; --ink:#f3f2e7; --muted:#bfced0; --accent:#9adbc5; --mark:#ffbb83;
+  --line:#50636b; --tint:#21363f; --shade:#304b56; --frame:#10191f;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+html,body {margin:0; width:100%; height:100%; overflow:hidden; overscroll-behavior:none}
+body {color:var(--ink); background:var(--frame); font:calc(26px * var(--text-scale))/1.54 var(--sans); font-variant-numeric:tabular-nums}
+h1,h2,h3,p {margin:0}
+button {font:inherit; color:inherit; border:0; background:none; padding:0; cursor:pointer; white-space:nowrap}
+button:disabled {opacity:.55; cursor:default}
+button:focus-visible {outline:3px solid var(--mark); outline-offset:3px}
+nav button:focus-visible {outline-offset:-2px}
+button:not(:disabled):hover {color:var(--accent); text-decoration:underline; text-underline-offset:.32em}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+#stage {
+  position:fixed; top:50%; left:50%; width:1600px; height:900px;
+  transform:translate(-50%,-50%) scale(var(--scale,1)); background:var(--paper);
+  padding:0 32px; display:grid; grid-template-rows:minmax(0,1fr) var(--footer-height); visibility:hidden;
+}
+#stage.ready {visibility:visible}
+main,[role=tabpanel] {display:flex; flex-direction:column; flex:1; min-width:0; min-height:0}
+.rail,.brand,nav,footer,footer>div {display:flex; align-items:center}
+.rail {flex:none; height:43px; border-bottom:1px solid var(--line); font-size:17px; gap:32px}
+.row0 {height:53px; justify-content:space-between; border-bottom:2px solid var(--ink); font-size:18px}
+.brand {gap:24px; white-space:nowrap; min-width:0}
+.brand b {font:550 25px/1.15 var(--humanist),var(--sans); letter-spacing:.01em}
+.meta {font:16px/1.2 var(--humanist),var(--sans); color:var(--muted)}
+nav {align-self:stretch; align-items:stretch; gap:30px; font-weight:400; color:var(--muted)}
+[role=tab] {position:relative}
+[role=tab][aria-selected=true] {color:var(--accent); font-weight:600}
+[role=tab][aria-selected=true]::after {content:""; position:absolute; inset:auto 0 -1px; height:2px; background:var(--heading)}
+.row0 [role=tab][aria-selected=true]::after {height:3px; bottom:-2px}
+.row1 nav {counter-reset:tabs}
+.row1 button {counter-increment:tabs}
+.row1 button::before {content:counter(tabs,decimal); display:inline-grid; place-items:center; vertical-align:.1em; width:1.18em; height:1.18em; border:1px solid currentColor; border-radius:50%; margin-right:.41em; font:500 .81em/1 var(--humanist)}
+.row2 {height:36px; font-size:16px; border:0}
+.row2 nav {gap:22px}
+.row2 button[aria-selected=true]::after {bottom:0; height:1px}
+article {
+  flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center;
+  padding:24px 0 19px; font-size:calc(28px * var(--text-scale)); overflow-wrap:anywhere; outline:none;
+}
+article[data-size="1"] {font-size:calc(26px * var(--text-scale)); padding:18px 0 15px}
+article[data-size="2"] {font-size:calc(24px * var(--text-scale)); padding:13px 0 12px}
+.story {display:grid; gap:1.36em; align-items:center; margin:auto 0}
+.story {flex:none}
+.intro,.blocks,.cell {min-width:0}
+h1 {font:550 1.6em/1.34 var(--sans); letter-spacing:.005em; text-wrap:balance}
+.lead {margin-top:.59em; line-height:1.63; font-size:1.065em; color:var(--muted)}
+strong {color:var(--accent); font-weight:700}
+sup,sub {line-height:0; font-size:.67em}
+sub {vertical-align:-.19em}
+sup {vertical-align:.48em}
+.blocks {display:grid; gap:.88em}
+.block {min-width:0}
+.caption {font:550 1.075em/1.36 var(--sans); color:var(--heading); margin-bottom:.65em}
+.split .story {grid-template-columns:minmax(0,1fr) minmax(0,1.19fr); gap:2.28em}
+.split h1 {font-size:2.23em}
+.split .lead {font-size:1.01em; margin-top:1em; text-wrap:pretty}
+.formula,.block.text,.bars {padding:1em 1.15em; background:var(--tint)}
+.flow {padding:.45em 0}
+.columns {display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:2.3em}
+.cell {position:relative}
+.cell h3 {font-weight:550; color:var(--heading); font-size:1.08em; margin-bottom:.38em; line-height:1.35}
+.cell p {font-size:.96em; line-height:1.55}
+.flow .columns {align-items:stretch}
+.flow .cell {display:flex; flex-direction:column; justify-content:center; padding:.53em .3em}
+.flow .cell h3 {margin-bottom:.3em}
+.flow .cell+.cell::before {content:""; position:absolute; top:50%; left:-2.1em; width:1.82em; border-top:2px solid var(--accent)}
+.flow .cell+.cell::after {
+  content:""; position:absolute; top:calc(50% + 1px); left:-.3em; width:.4em; height:.4em;
+  border-top:2px solid var(--accent); border-right:2px solid var(--accent); transform:translate(-100%,-50%) rotate(45deg)
+}
+.compare,.metrics {border-top:1px solid var(--line); padding-top:1em}
+
+.metrics h3 {font-size:.85em; font-weight:500; color:var(--muted)}
+.metrics .cell p {font:600 1.65em/1.16 var(--humanist),var(--sans); color:var(--accent)}
+.math {color:var(--accent); font:600 1.66em/1.35 Georgia,var(--serif); letter-spacing:.005em}
+.math+p {font-size:.95em; margin-top:.64em}
+.block.text {font-size:1.11em}
+.block.text .caption {color:var(--accent); font-size:.9em}
+.series {display:grid; grid-template-columns:auto minmax(3em,1fr) auto; align-items:center; gap:.6em .8em}
+.row {display:contents}
+.row b {color:var(--accent); text-align:right; font-size:1.06em}
+.track {height:.71em; background:var(--shade)}
+.track i {display:block; background:var(--accent); height:100%}
+table {border-collapse:collapse; table-layout:fixed; border-bottom:1px solid var(--line); font-size:.94em; width:100%; text-align:left}
+th,td {padding:.40em .62em; vertical-align:middle}
+thead {background:var(--tint); color:var(--accent); border-bottom:1px solid var(--line)}
+tbody th {font-weight:550}
+.block:is(.table,.regression) + :is(.compare,.metrics) {border-top:0; padding-top:.55em}
+footer {border-top:1px solid var(--footer-line); justify-content:space-between; gap:16px; color:var(--footer-ink); font:300 13px/1.4 "PingFang SC","Microsoft YaHei Light","Noto Sans CJK SC",sans-serif; white-space:nowrap}
+footer>div {gap:16px}
+footer button {font:inherit; color:inherit; line-height:28px; min-width:28px}
+footer button:focus-visible {outline-offset:-1px; outline-width:2px}
+footer button[aria-pressed=true],footer button[aria-expanded=true] {text-decoration:underline; text-underline-offset:.29em}
+#count {font:inherit; font-variant-numeric:tabular-nums; min-width:48px; text-align:center}
+#count b {font-weight:inherit}
+[data-edit][contenteditable] {outline:1.6px dashed var(--line); outline-offset:3px; cursor:text}
+[data-edit][contenteditable]:focus {outline:2px solid var(--accent)}
+
+/* Denser research pages keep the same desktop frame and navigation. */
+.study {font-size:calc(26px * var(--text-scale)); padding:20px 0}
+.study[data-size="1"] {font-size:calc(25px * var(--text-scale)); padding:15px 0}
+.study[data-size="2"] {font-size:calc(24px * var(--text-scale)); padding:10px 0}
+.study .story {gap:.87em}
+.study .intro h1 {font-size:1.54em; line-height:1.35}
+.study .lead {font-size:1em; margin-top:.32em; line-height:1.46}
+.study .blocks {gap:1em; grid-template-columns:minmax(0,1fr)}
+.study .caption {margin-bottom:.5em}
+.study .block.text {padding:.75em 1em; font-size:1em}
+.study-grid {display:grid; grid-template-columns:minmax(0,2.23fr) minmax(0,1fr); gap:1.55em; align-items:center}
+.study-grid aside {display:grid; min-width:0; grid-template-columns:minmax(0,1fr); gap:.95em; align-content:center;
+  padding-left:.3em; font-size:max(.98em,calc(23px * var(--text-scale)))}
+.study-grid aside .block.text {border:none; background:transparent; padding:0}
+.study-grid aside .caption {color:var(--accent); font-size:1.1em}
+.defs dl {display:grid; grid-template-columns:fit-content(32%) minmax(0,1fr); gap:.52em 1em; margin:0}
+.defs dt {color:var(--accent); font-weight:650}
+.defs dd {margin:0}
+aside .defs dl {display:block; counter-reset:definition}
+aside .defs dt {font-size:1.055em; font-weight:550; color:var(--heading); counter-increment:definition}
+aside .defs dt::before {content:counter(definition,decimal); display:inline-grid; place-items:center; vertical-align:.1em; font:500 .82em/1 var(--humanist); width:1.17em; height:1.17em; margin-right:.43em; border:1px solid currentColor; border-radius:50%}
+aside .defs dd {margin:.24em 0 .95em}
+aside .defs dd:last-child {margin-bottom:0}
+.katex {font-size:1.08em; text-indent:0; word-break:normal; overflow-wrap:normal; letter-spacing:0}
+.katex * {box-sizing:content-box}
+.katex-display {margin:0; min-width:0; font-size:1.26em; color:var(--accent)}
+.tex {padding:.72em .95em; background:var(--tint)}
+.equation {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.65em}
+.eqno {color:var(--muted); font:normal .9em Georgia,serif}
+.equation+p {margin-top:.7em; line-height:1.46; font-size:.93em}
+.study .tex .caption {font:650 .89em/1.4 var(--sans); color:var(--muted); margin-bottom:.65em}
+.estimates {font-size:max(.89em,calc(21px * var(--text-scale))); line-height:1.32}
+.estimates th,.estimates td {text-align:center; padding:.20em .34em; border:0}
+.estimates th:first-child {width:28%; text-align:left}
+.estimates thead th {padding-block:.38em}
+.estimates tbody td {font:550 1.11em/1.2 var(--humanist); color:var(--ink)}
+.estimates tbody tr:first-child td {color:var(--accent)}
+.estimates tbody td>span {display:block; color:var(--muted); font:400 .86em/1.19 var(--sans)}
+.estimates tfoot {border-top:1px solid var(--line)}
+.estimates tfoot th {font-weight:500}
+.plot-head {display:flex; align-items:center; gap:1.5em; font-size:max(.87em,calc(21px * var(--text-scale))); color:var(--muted); white-space:nowrap}
+.plot-head b {margin-right:auto; font-weight:600; color:var(--ink)}
+.plot {display:block; width:100%; font:calc(22px * var(--text-scale)) var(--sans); font-variant-numeric:tabular-nums; overflow:visible}
+.plot text {fill:var(--muted)}
+.plot .gridline,.plot .tick {stroke:var(--line); stroke-width:1.6}
+.plot .zero {stroke:var(--muted); stroke-width:2.2}
+.plot .origin {stroke:var(--mark); stroke-dasharray:7 6; stroke-width:2}
+.plot .ci {stroke:var(--accent); stroke-width:3}
+.plot .dot {fill:var(--accent); stroke:var(--paper); stroke-width:1.8}
+.plot .base {fill:var(--paper); stroke:var(--mark); stroke-width:3.2}
+.plot .curve {fill:none; stroke:var(--accent); stroke-linejoin:round; stroke-width:4}
+.plot .curve1 {stroke:var(--mark); stroke-dasharray:15 7}
+.plot .curve2 {stroke:var(--muted); stroke-dasharray:4 6}
+.key:before {content:""; display:inline-block; width:1.65em; margin-right:.44em; border-top:4px solid var(--accent); vertical-align:middle}
+.key1:before {border-color:var(--mark); border-top-style:dashed}
+.key2:before {border-color:var(--muted); border-top-style:dotted}
+
+
+#status {color:var(--mark)}
+.estimates caption {caption-side:top; font:inherit; text-align:left; margin-bottom:.52em; color:var(--muted)}
+.visual {display:block; min-width:0; min-height:0; width:100%; position:relative; cursor:zoom-in}
+.visual img {position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:contain}
+.visual.white img,#zoom.white img {background:white}
+.visual.dark img,#zoom.dark img {background:#122531}
+.image .visual {height:319px}
+.split .image .visual {height:392px}
+.study .image .visual {height:398px}
+.study .blocks:has(>.image:only-child) .visual {height:466px}
+.study .study-grid .blocks:has(>.image:only-child) .visual {height:468px}
+.study .study-grid .blocks:has(.tex + .image) .visual {height:412px}
+.illustrated .story {margin:0; flex:1; min-height:0; align-items:stretch; grid-template-rows:auto minmax(0,1fr)}
+.illustrated .blocks {min-height:0; grid-template-rows:minmax(0,1fr)}
+.illustrated .intro:empty {display:none}
+.illustrated.plate {padding:8px 0}
+.plate .story {gap:0; grid-template-rows:minmax(0,1fr)}
+.plate .intro {position:absolute}
+.plates {display:grid; height:100%; width:100%; gap:22px 30px; grid-auto-rows:minmax(0,1fr)}
+.plates figure {margin:0; min-height:0; min-width:0; display:flex; flex-direction:column}
+.plates figcaption {font-size:1em; font-weight:600; text-align:center; color:var(--ink); padding-bottom:.4em}
+.plates .visual {flex:1}
+.solo,.stack {grid-template-columns:minmax(0,1fr)}
+.pair,.quad {grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio {grid-template-columns:repeat(3,minmax(0,1fr))}
+.feature {grid-template-columns:minmax(0,1.72fr) minmax(0,1fr)}
+.feature figure:first-child {grid-row:1 / span 2}
+#viewer {width:100vw; height:100vh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:var(--paper); cursor:zoom-out; overflow:hidden}
+#viewer::backdrop {background:var(--paper)}
+#zoom,#zoom img {display:block; width:100%; height:100%; object-fit:contain}
+.prose p {font-size:1em; line-height:1.56}
+.prose p+p {margin-top:.6em}
+.intro:has(.lead .katex) {padding-bottom:.35em}
+
+/* Shared page structure: thesis, evidence and optional topic names. */
+:is(.study,.wide,.brief) {padding:12px 0}
+:is(.study,.wide) .story {flex:1 0 auto; align-items:stretch; grid-template-rows:auto 1fr; gap:16px; margin:0}
+:is(.study,.wide) .intro {position:relative; padding:6px 22px 0}
+:is(.study,.wide) .intro .lead {margin-top:.38em; line-height:1.5}
+.evidence {min-width:0; position:relative; padding:20px 26px; display:grid; grid-template-columns:minmax(0,1fr); align-items:center;
+           border:1px solid var(--line); background:var(--panel)}
+.section-name {position:absolute; inset:0 auto 0 0; width:44px; display:flex; align-items:center; justify-content:center;
+               writing-mode:vertical-rl; white-space:nowrap; text-orientation:upright; color:var(--heading); font:500 19px/1.2 var(--sans); letter-spacing:.12em}
+.banded .intro,.banded .evidence {padding-left:61px}
+.banded .intro .section-name {padding-top:6px}
+.illustrated.study .story {flex:1 1 0; grid-template-rows:auto minmax(0,1fr)}
+.illustrated .evidence {min-height:0; grid-template-rows:minmax(0,1fr); align-items:stretch; padding-block:14px}
+.study .evidence>.blocks:has(>.regression:only-child) .estimates th,
+.study .evidence>.blocks:has(>.regression:only-child) .estimates td {padding-block:.29em}
+:is(.study,.wide)[data-size="1"] .evidence {padding-block:14px}
+:is(.study,.wide)[data-size="2"] .evidence {padding-block:10px}
+.study[data-size="1"] .blocks,.study[data-size="2"] .blocks {gap:.72em}
+:is(.study,.wide)[data-size="2"] .story {gap:10px}
+.split .intro h1 {font-size:1.8em}
+.split .blocks {padding:1.15em; background:var(--panel); border:1px solid var(--line)}
+
+/* A single wide report. The figures in a column share its remaining height. */
+.brief {font-size:18px; line-height:1.48; padding:8px 0}
+.brief .story {flex:1; margin:0; gap:0; grid-template-rows:auto auto minmax(0,1fr) auto; align-items:stretch; min-height:0}
+.brief :is(.intro,.method,.findings,.implication) {position:relative; padding-inline:60px 21px; min-width:0}
+.brief .intro {padding-block:5px 10px; border-bottom:1px solid var(--line); text-align:center}
+.brief h1 {font-size:1.46em; font-weight:550}
+.brief .lead {font:1.02em/1.35 var(--humanist),var(--sans); margin-top:4px}
+.brief .method {display:grid; grid-template-columns:1fr 1.14fr 1fr; align-items:center; gap:3.7em; padding-block:10px; text-align:center}
+.method-item {min-width:0; padding-block:.28em; position:relative; text-wrap:balance}
+.method-item+.method-item::before {content:"→"; position:absolute; top:50%; left:-1.23em; transform:translate(-50%,-50%); color:var(--heading); font:400 1.5em/1 var(--sans)}
+.method-item .katex {font-size:1.13em}
+.findings {background:var(--panel); border:1px solid var(--line); display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); gap:30px; padding-block:17px; min-height:0}
+.findings:has(.finding-column:nth-child(4)) {grid-template-columns:minmax(0,1.22fr) minmax(0,.93fr) minmax(0,1fr)}
+.finding-column,.finding {display:flex; flex-direction:column; min-width:0; gap:11px; min-height:0}
+.finding-column {justify-content:space-between; gap:15px}
+.finding:has(.image),.finding .image {flex:1; min-height:0}
+.finding .image {display:flex; flex-direction:column}
+.finding .image .visual {height:auto; flex:1; min-height:90px}
+.finding h2 {display:flex; gap:.38em; align-items:baseline; color:var(--heading); font:550 1.18em/1.32 var(--sans)}
+.finding-column:nth-child(3) h2 {color:var(--ink)}
+.ordinal {font:1.06em/1 var(--sans)}
+.jump {text-align:left; white-space:normal}
+.jump:hover {text-underline-offset:.18em}
+.finding .prose p {line-height:1.46}
+.finding table {font-size:.96em}
+.finding th,.finding td {padding:.28em .45em}
+.finding .metrics {border:0; padding-top:.12em}
+.finding .metrics .cell p {font-size:1.65em}
+.finding .metrics h3 {font-size:1em}
+.brief .implication {min-height:49px; padding-block:13px 6px; text-align:center; font-size:1.04em}
+.brief .implication .section-name {padding-top:3px}
+
+/* Keep long rows legible at slide scale without a ruled grid. */
+.evidence>.blocks:not(:has(.gallery,.image,.regression)) {align-self:stretch; align-content:space-evenly}
+.evidence>.blocks:has(.table) table:not(.estimates) th,.evidence>.blocks:has(.table) table:not(.estimates) td {padding-block:.55em}
+.evidence>.blocks:has(.regression + .regression) .estimates :is(th,td) {padding-block:.28em}
+.study-grid>.blocks:has(>.tex:nth-child(3)) {row-gap:1.5em}
+.study-grid>.blocks:has(>.tex:nth-child(3)) .tex {padding-block:1.12em}
+.study-grid:has(>.blocks>.image:only-child) {grid-template-columns:minmax(0,2.15fr) minmax(0,1fr)}
+.study-grid:has(>.blocks>.image:only-child) aside .defs dd {margin-bottom:1.1em}
+.finding .prose p,.brief .implication p {text-wrap:pretty}
+.finding .metrics .columns {gap:16px}
+.estimates tbody td:not(:has(span)) {font-weight:400; color:var(--muted); font-size:1em}
+
+
+/* The content sets the page geometry. Keep the navigation and footer stable. */
+.cover .story {max-width:62em; margin:auto; text-align:center}
+.cover h1 {font-size:2.15em; line-height:1.38}
+.cover .lead {font-size:1.1em; margin-top:1.2em; text-wrap:balance}
+.wide:not(.banded,.illustrated) .evidence {background:transparent; border:none}
+.wide:not(.banded,.illustrated) .story {padding-inline:1em}
+.wide:not(.banded,.illustrated) .evidence>.blocks:has(>.prose:only-child) {max-width:61em}
+.study:not(.banded,.illustrated) .evidence {border-color:transparent}
+.brief .story:not(:has(.method)) {grid-template-rows:auto minmax(0,1fr) auto}
+.brief .intro:not(:has(+.method)) {border-bottom:0}
+.brief .method:not(:has(.method-item:nth-child(4))) {grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr)}
+
+/* Only the first teaching page contains the report date. */
+.report-date {display:flex; align-items:baseline; gap:.9em; color:var(--muted); line-height:1.5; font-size:17px; white-space:nowrap}
+.report-date [data-edit] {font-weight:500; color:var(--accent); min-width:5em}
+.cover .report-date {justify-content:center; margin-top:1.55em; font-size:19px}
+.split .report-date {margin-top:1.3em}
+:is(.wide,.study) .report-date {float:right; margin:.28em 0 .4em 1.4em}
+:is(.wide,.study) .intro:has(.report-date) {display:flow-root}
+.brief .intro:has(.report-date) {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:22px; text-align:left}
+.plate .intro:has(.report-date) {position:static; display:flex; justify-content:flex-end; padding:0 0 5px}
+.plate .story:has(.report-date) {grid-template-rows:auto minmax(0,1fr)}
+.study-grid:has(>aside>.table) {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.study-grid:has(>aside>.table) aside table {font-size:.97em}
+.study-grid:has(>aside>.table) aside :is(th,td) {padding:.38em .46em}
+.study-grid:has(>aside>.table) .blocks:has(>.image:only-child) .visual {height:535px}
+
+/* Denser editions retain the same type scale, keyboard controls and footer. */
+[data-density=medium] :is(.wide,.study,.brief) {padding-block:8px}
+[data-density=medium] :is(.wide,.study) .story {gap:11px}
+[data-density=medium] .evidence {padding-block:15px}
+[data-density=medium] .study-grid {column-gap:1.45em}
+[data-density=medium] .study-grid aside {gap:.88em}
+[data-density=medium] .study .blocks {gap:.8em}
+[data-density=medium] .tex {padding-block:.65em}
+[data-density=medium] .study-grid>.blocks:has(>.tex:nth-child(3)) .tex {padding-block:.85em}
+[data-density=medium] .findings {gap:25px; padding-block:14px}
+[data-density=medium] .findings:has(.finding-column:nth-child(4)) {grid-template-columns: minmax(0,1fr) minmax(0,1.02fr) minmax(0,1fr)}
+[data-density=medium] .plates {gap:14px 22px}
+[data-density=medium] .study .evidence>.blocks:has(.table) table:not(.estimates) :is(th,td) {padding-block:.41em}
+[data-density=medium] .finding-column:has(.image) .finding {gap:.68em}
+
+/* Low: present each question with its evidence. Keep the established type scale. */
+[data-density=low] :is(.wide,.study):not(.illustrated,.banded) .story {gap:16px}
+[data-density=low] .wide:not(.banded,.illustrated) .story {margin-inline:1.2em}
+[data-density=low] .wide:not(.banded,.illustrated) .blocks {gap:1.14em}
+[data-density=low] .study:not(.illustrated,.banded) .blocks {gap:1.02em}
+[data-density=low] .wide .lead {max-width:68em; line-height:1.55}
+[data-density=low] .wide .columns {gap:2.65em}
+[data-density=low] .study:not(.illustrated,.banded) .evidence {padding:16px 1.5em}
+[data-density=low] .study:not(.illustrated) .tex {padding:.86em 1.08em}
+[data-density=low] .study:not(.illustrated) .defs dl {row-gap:.75em}
+[data-density=low] .study-grid {column-gap:1.72em}
+[data-density=low] :is(.wide,.study) .table :is(th,td) {padding-block:.46em}
+[data-density=low] .study-grid:has(>.blocks>.image:only-child) {grid-template-columns:minmax(0,1.64fr) minmax(0,1fr)}
+[data-density=low] .study .study-grid .blocks:has(>.image:only-child) .visual {height:534px}
+[data-density=low] .study .evidence>.blocks:has(>.image+.regression) .visual {height:310px}
+[data-density=low] .study .evidence>.blocks:has(>.image+.compare) .visual {height:421px}
+[data-density=low] .study .evidence>.blocks:has(>.image+.table) .visual {height:370px}
+[data-density=low] .study-grid aside .prose p {line-height:1.58}
+[data-density=low] .study-grid aside .tex .katex-display {font-size:1.15em}
+
+#print-deck {position:fixed; left:0; top:0; visibility:hidden; pointer-events:none}
+.print-page {
+  width:1600px; height:900px; padding:0 32px; background:var(--paper); display:flex;
+  flex-direction:column; break-inside:avoid; page-break-inside:avoid; position:relative;
+}
+.print-folio {height:var(--footer-height); flex:none; text-align:right; font:300 13px/32px var(--sans); color:var(--footer-ink)}
+@page {size:1600px 900px; margin:0}
+@media print {
+  html,body {width:auto; height:auto; overflow:visible; background:var(--paper);
+    print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #stage, #viewer, #viewer::backdrop, noscript {display:none!important}
+  #print-deck {position:static; visibility:visible}
+  .print-page + .print-page {page-break-before:always; break-before:page}
+  .print-page * {outline:none!important}
+}
+
+[data-density=low] .study:not(.illustrated) .evidence > .blocks:has(.regression) .estimates {font-size:1em}
+[data-density=low] .study:not(.illustrated) .evidence > .blocks:has(.regression) .estimates :is(td,th) {padding-block:.34em}
+[data-density=low] .study:not(.illustrated) .evidence > .blocks:has(.regression) .estimates caption {margin-bottom:.6em}
+
+[data-density=low] .study .evidence>.blocks:has(>.regression + .table) .table th:first-child {width:34%}
+[data-density=low] .study .evidence>.blocks:has(>.regression + .table) .table :is(td,th) {padding-block:.36em}

@@ -1,0 +1,255 @@
+{
+  "title": "微观经济学",
+  "meta": "市场结构　·　课堂构造案例",
+  "chapters": [
+    {
+      "label": "价格与数量",
+      "pages": [
+        {
+          "layout": "brief",
+          "label": "市场概览",
+          "title": "同样的需求与边际成本，垄断定价会改变什么？",
+          "lead": "完全竞争与单一价格垄断的均衡、福利和成本传导",
+          "method": [
+            "市场逆需求为 P = 100 − Q，边际成本恒定且无固定成本。",
+            "\\(P(Q)=MC\\qquad MR(Q)=MC\\)",
+            "比较竞争与垄断的价格、产量，再让边际成本由 20 升至 40。"
+          ],
+          "blocks": [
+            {
+              "sections": [
+                {
+                  "title": "竞争市场的均衡",
+                  "target": 2,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "paragraphs": [
+                        "竞争企业接受市场价格，初始均衡产量为 **80**。"
+                      ]
+                    },
+                    {
+                      "type": "image",
+                      "surface": "white",
+                      "src": "plots/competition20.svg",
+                      "alt": "边际成本为 20，竞争均衡价格 20，数量 80。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "sections": [
+                {
+                  "title": "均衡价格与数量",
+                  "target": 2,
+                  "blocks": [
+                    {
+                      "type": "table",
+                      "headers": [
+                        "市场",
+                        "价格",
+                        "产量"
+                      ],
+                      "rows": [
+                        [
+                          "完全竞争",
+                          "20",
+                          "80"
+                        ],
+                        [
+                          "垄断",
+                          "60",
+                          "40"
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "prose",
+                      "paragraphs": [
+                        "垄断者减少供给，价格随之上升。"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "无谓损失",
+                  "target": 3,
+                  "blocks": [
+                    {
+                      "type": "tex",
+                      "latex": "\\tfrac{1}{2}(80-40)(60-20)=800"
+                    },
+                    {
+                      "type": "prose",
+                      "paragraphs": [
+                        "产量从 80 降为 40，部分支付意愿高于成本的买方无法成交。"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "sections": [
+                {
+                  "title": "垄断市场的定价",
+                  "target": 5,
+                  "blocks": [
+                    {
+                      "type": "prose",
+                      "paragraphs": [
+                        "垄断者在边际收益等于边际成本处选择产量，再沿需求曲线确定价格。"
+                      ]
+                    },
+                    {
+                      "type": "image",
+                      "surface": "white",
+                      "src": "plots/monopoly20.svg",
+                      "alt": "边际成本为 20，垄断价格 60，数量 40，无谓损失为 800。"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "outlook": "边际成本提高 20，为什么竞争市场的价格上涨 20，而垄断市场的价格只上涨 10？"
+        },
+        {
+          "label": "两种市场",
+          "title": "相同的需求与成本，价格为什么相差 40？",
+          "lead": "逆需求为 \\(P(Q)=100-Q\\)，边际成本为 20。完全竞争下 \\(P=MC\\)，单一价格垄断下 \\(MR=MC\\)。",
+          "blocks": [
+            {
+              "type": "gallery",
+              "grid": "pair",
+              "items": [
+                {
+                  "src": "plots/competition20.svg",
+                  "surface": "white",
+                  "alt": "完全竞争，边际成本 20，均衡数量 80，价格 20",
+                  "label": "完全竞争　MC = 20"
+                },
+                {
+                  "src": "plots/monopoly20.svg",
+                  "surface": "white",
+                  "alt": "单一价格垄断，边际成本 20，均衡数量 40，价格 60",
+                  "label": "单一价格垄断　MC = 20"
+                }
+              ]
+            }
+          ],
+          "bands": [
+            "问题",
+            "比较"
+          ]
+        },
+        {
+          "label": "无谓损失",
+          "title": "垄断减少的 40 单位产量意味着什么？",
+          "lead": "在 \\(40<Q<80\\) 时，支付意愿高于边际成本。阴影三角形的面积为 \\(\\frac{1}{2}(80-40)(60-20)=800\\)。",
+          "blocks": [
+            {
+              "type": "gallery",
+              "grid": "solo",
+              "items": [
+                {
+                  "src": "plots/monopoly20.svg",
+                  "surface": "white",
+                  "alt": "单一价格垄断，边际成本 20，均衡数量 40，价格 60",
+                  "label": ""
+                }
+              ]
+            }
+          ],
+          "bands": [
+            "问题",
+            "比较"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "比较静态",
+      "pages": [
+        {
+          "label": "成本上升",
+          "title": "边际成本从 20 上升至 40",
+          "lead": "完全竞争的价格上涨 20，垄断价格上涨 10。",
+          "blocks": [
+            {
+              "type": "gallery",
+              "grid": "quad",
+              "items": [
+                {
+                  "src": "plots/wide-competition20.svg",
+                  "surface": "white",
+                  "alt": "完全竞争，边际成本 20，均衡数量 80，价格 20",
+                  "label": "完全竞争　MC = 20"
+                },
+                {
+                  "src": "plots/wide-monopoly20.svg",
+                  "surface": "white",
+                  "alt": "单一价格垄断，边际成本 20，均衡数量 40，价格 60",
+                  "label": "单一价格垄断　MC = 20"
+                },
+                {
+                  "src": "plots/wide-competition40.svg",
+                  "surface": "white",
+                  "alt": "完全竞争，边际成本 40，均衡数量 60，价格 40",
+                  "label": "完全竞争　MC = 40"
+                },
+                {
+                  "src": "plots/wide-monopoly40.svg",
+                  "surface": "white",
+                  "alt": "单一价格垄断，边际成本 40，均衡数量 30，价格 70",
+                  "label": "单一价格垄断　MC = 40"
+                }
+              ]
+            }
+          ],
+          "bands": [
+            "问题",
+            "比较"
+          ]
+        },
+        {
+          "label": "成本传导",
+          "title": "同样的成本冲击，为什么传导率不同？",
+          "lead": "若 \\(MC=c\\)，则完全竞争价格为 \\(c\\)，单一价格垄断的最优价格为 \\((100+c)/2\\)。",
+          "blocks": [
+            {
+              "type": "gallery",
+              "grid": "feature",
+              "items": [
+                {
+                  "src": "plots/monopoly40.svg",
+                  "surface": "white",
+                  "alt": "单一价格垄断，边际成本 40，均衡数量 30，价格 70",
+                  "label": "单一价格垄断　MC = 40"
+                },
+                {
+                  "src": "plots/wide-competition40.svg",
+                  "surface": "white",
+                  "alt": "完全竞争，边际成本 40，均衡数量 60，价格 40",
+                  "label": "完全竞争　MC = 40"
+                },
+                {
+                  "src": "plots/wide-monopoly20.svg",
+                  "surface": "white",
+                  "alt": "单一价格垄断，边际成本 20，均衡数量 40，价格 60",
+                  "label": "单一价格垄断　MC = 20"
+                }
+              ]
+            }
+          ],
+          "bands": [
+            "问题",
+            "比较"
+          ]
+        }
+      ]
+    }
+  ],
+  "density": "medium"
+}

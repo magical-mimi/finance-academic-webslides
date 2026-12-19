@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="@@THEME@@" data-density="@@DENSITY@@" data-cover="@@COVER@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<div id="stage" aria-label="教学演示">
+<main>@@BODY@@</main>
+<footer>
+<div class="transport">
+<button id="prev" aria-keyshortcuts="ArrowLeft">上一页</button>
+<span id="count" aria-live="polite" aria-atomic="true"></span>
+<button id="next" aria-keyshortcuts="ArrowRight">下一页</button>
+</div>
+<span id="status" role="alert" hidden></span>
+<div id="palette" role="group" aria-label="选择配色" hidden>
+<button data-color="ocean">黛蓝</button><button data-color="pine">松绿</button>
+<button data-color="clay">赭石</button><button data-color="night">夜读</button>
+</div>
+<div class="actions">
+<button id="cancel" hidden>取消</button>
+<button id="edit">编辑文字</button>
+<button id="save" hidden>导出网页</button>
+<button id="colors" aria-controls="palette" aria-expanded="false">配色</button>
+<button id="full">全屏</button>
+<button id="pdf" title="在打印窗口选择存储为 PDF，导出全部页面">导出为 PDF</button>
+</div>
+</footer>
+<div id="announce" class="sr" role="status"></div>
+</div>
+<dialog id="viewer" aria-label="查看原图" aria-keyshortcuts="Escape"><div id="zoom"></div></dialog>
+<noscript>请启用 JavaScript 查看课件。</noscript>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

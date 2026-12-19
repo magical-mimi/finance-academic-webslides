@@ -1,0 +1,4 @@
+interface:
+  display_name: "教学网页演示"
+  short_description: "先选低密度或中密度，生成带封面、可导出 PDF 的 16∶9 离线课件"
+  default_prompt: "请用 $teaching-web-slides 制作离线网页课件。先询问我选择低密度还是中密度，收到选择后再生成。低密度版把同一问题的图表和推导放在一起。用自然的课堂口语讲解。保留独立封面、原图、公式、分级导航和右下角的 PDF 导出入口。"
