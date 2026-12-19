@@ -15,7 +15,15 @@ h2:last-of-type~p{font-size:.91em;color:var(--quiet)}
 
 h3{font-size:1.22rem;margin:1.65em 0 .35em;line-height:1.4}
 img{height:auto;box-sizing:border-box}code{background:var(--field);font-size:.92em;padding:.12em .27em;border-radius:4px}
-article{box-sizing:border-box} p:has(img){margin:.8em 0 1.15em}
+article{box-sizing:border-box}
+.preview-pair{width:100%;table-layout:fixed;border-collapse:collapse;margin:.8em 0 1.15em}
+.preview-pair td{padding:0;vertical-align:top}
+.preview-pair td:first-child{padding-right:8px}
+.preview-pair td+td{padding-left:8px}
+.preview-pair a{display:block;border-radius:5px;cursor:zoom-in}
+.preview-pair a:hover img{border-color:var(--key)}
+.preview-pair p{margin:.65em 0 0;font-size:.94em;line-height:1.55}
+.preview-pair strong{display:inline-block;margin-bottom:.16em}
 </style></head><body><article><h1>Finance - Academic-webslides</h1>
 <p>本skill是基于个人中国一级市场多年经验，将商业计划书的中精炼、高效的经验用在了学术汇报上。
 当前版本可实现：</p>
@@ -44,30 +52,58 @@ article{box-sizing:border-box} p:has(img){margin:.8em 0 1.15em}
 <p>Chetty and coauthors compare U.S. ZIP codes to study how friendships across class lines relate to upward mobility. Both versions use the original figure and the same income-rank comparison.</p>
 <h3>中文版 · 低密度 · 跨阶层的友谊与向上流动</h3>
 <p><a href="examples/social-capital/slides.html">中文网页</a> · <a href="examples/social-capital/lesson.json">中文源稿</a></p>
-<p><img width="1600" height="900" src="examples/social-capital/cover.png" alt="中文版第 1 页。跨阶层的友谊与向上流动，含论文原题、作者和汇报日期。"></p>
-<p><img width="1600" height="900" src="examples/social-capital/evidence.png" alt="中文版第 2 页。图 6 展示美国邮区的经济连接度和收入流动，并解释成年收入排名相差约 11 个百分位点的比较。"></p>
+<table class="preview-pair">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/cover.png"><img src="examples/social-capital/cover.png" width="100%" alt="中文版第 1 页。跨阶层的友谊与向上流动，含论文原题、作者和汇报日期。"></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/evidence.png"><img src="examples/social-capital/evidence.png" width="100%" alt="中文版第 2 页。图 6 展示美国邮区的经济连接度和收入流动，并解释成年收入排名相差约 11 个百分位点的比较。"></a>
+    </td>
+  </tr>
+</table>
 <h3>English · Low density · Cross-class friendships and upward mobility</h3>
 <p><a href="examples/social-capital/slides-en.html">English slides</a> · <a href="examples/social-capital/lesson-en.json">English source</a></p>
-<p><img width="1600" height="900" src="examples/social-capital/cover-en.png" alt="English slide 1. Cross-class friendships and upward mobility, with the original paper title, authors and presentation date."></p>
-<p><img width="1600" height="900" src="examples/social-capital/evidence-en.png" alt="English slide 2. Figure 6 and the 11-percentile-point difference in mean adult income rank between ZIP codes at the 90th and 10th percentiles of economic connectedness."></p>
+<table class="preview-pair">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/cover-en.png"><img src="examples/social-capital/cover-en.png" width="100%" alt="English slide 1. Cross-class friendships and upward mobility, with the original paper title, authors and presentation date."></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/evidence-en.png"><img src="examples/social-capital/evidence-en.png" width="100%" alt="English slide 2. Figure 6 and the 11-percentile-point difference in mean adult income rank between ZIP codes at the 90th and 10th percentiles of economic connectedness."></a>
+    </td>
+  </tr>
+</table>
 <h3>中文版 · 高密度 · 从好友网络到收入流动</h3>
 <p>高密度案例沿用 Skill 的中密度版式和原字号，把标题与汇报日期放在研究概览中。两页都用来讲证据。</p>
 <p><a href="examples/social-capital/slides-high-zh.html">高密度中文网页</a> · <a href="examples/social-capital/lesson-high-zh.json">中文源稿</a></p>
-<p><strong>第 1 页　如何衡量跨阶层友谊</strong></p>
-<p>图 1a 比较本人和好友的社会经济地位（SES）。全国样本中，低 SES 用户平均有 38.8% 的好友来自高 SES 群体。把这个比例除以 50% 的人口基准，得到经济连接度 0.776。</p>
-<p><img width="1600" height="900" src="examples/social-capital/high-zh-1.png" alt="中文高密度第 1 页。图 1a、样本规模、两组好友构成和经济连接度的计算。"></p>
-<p><strong>第 2 页　收入相近的邮区，向上流动有何差异？</strong></p>
-<p>图 6 对照家庭收入相近的邮区。表 2 第（5）、（6）列比较加入经济连接度前后的回归结果。</p>
-<p><img width="1600" height="900" src="examples/social-capital/high-zh-2.png" alt="中文高密度第 2 页。图 6 和表 2 并列展示 24,165 个邮区的回归结果，以及控制收入后的经济连接度系数。"></p>
+<table class="preview-pair">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/high-zh-1.png"><img src="examples/social-capital/high-zh-1.png" width="100%" alt="中文高密度第 1 页。图 1a、样本规模、两组好友构成和经济连接度的计算。"></a>
+      <p><strong>第 1 页　如何衡量跨阶层友谊</strong><br>图 1a 比较本人和好友的社会经济地位（SES）。全国样本中，低 SES 用户平均有 38.8% 的好友来自高 SES 群体。把这个比例除以 50% 的人口基准，得到经济连接度 0.776。</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/high-zh-2.png"><img src="examples/social-capital/high-zh-2.png" width="100%" alt="中文高密度第 2 页。图 6 和表 2 并列展示 24,165 个邮区的回归结果，以及控制收入后的经济连接度系数。"></a>
+      <p><strong>第 2 页　收入相近的邮区，向上流动有何差异？</strong><br>图 6 对照家庭收入相近的邮区。表 2 第（5）、（6）列比较加入经济连接度前后的回归结果。</p>
+    </td>
+  </tr>
+</table>
 <h3>English · High density · From friendship networks to income mobility</h3>
 <p>This example uses the skill’s medium-density layout at the original type size. Placing the title and date on the research overview leaves both slides available for evidence.</p>
 <p><a href="examples/social-capital/slides-high-en.html">High-density English slides</a> · <a href="examples/social-capital/lesson-high-en.json">English source</a></p>
-<p><strong>Slide 1 · Measuring cross-class friendships</strong></p>
-<p>Figure 1a compares users’ socioeconomic ranks with their friends’ ranks. For users in the lower half, 38.8% of friends are in the upper half on average. Dividing 38.8% by 50% gives an economic connectedness index of 0.776.</p>
-<p><img width="1600" height="900" src="examples/social-capital/high-en-1.png" alt="English high-density slide 1. Figure 1a, sample size, friendship shares by socioeconomic status and the calculation of economic connectedness."></p>
-<p><strong>Slide 2 · How does mobility vary across ZIP codes with similar incomes?</strong></p>
-<p>Figure 6 compares ZIP codes with similar median incomes. Columns 5 and 6 of Table 2 show how the estimates change when the authors add economic connectedness.</p>
-<p><img width="1600" height="900" src="examples/social-capital/high-en-2.png" alt="English high-density slide 2. Figure 6 alongside the regression results for 24,165 ZIP codes and the conditional association between connectedness and mobility."></p>
+<table class="preview-pair">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/high-en-1.png"><img src="examples/social-capital/high-en-1.png" width="100%" alt="English high-density slide 1. Figure 1a, sample size, friendship shares by socioeconomic status and the calculation of economic connectedness."></a>
+      <p><strong>Slide 1 · Measuring cross-class friendships</strong><br>Figure 1a compares users’ socioeconomic ranks with their friends’ ranks. For users in the lower half, 38.8% of friends are in the upper half on average. Dividing 38.8% by 50% gives an economic connectedness index of 0.776.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/high-en-2.png"><img src="examples/social-capital/high-en-2.png" width="100%" alt="English high-density slide 2. Figure 6 alongside the regression results for 24,165 ZIP codes and the conditional association between connectedness and mobility."></a>
+      <p><strong>Slide 2 · How does mobility vary across ZIP codes with similar incomes?</strong><br>Figure 6 compares ZIP codes with similar median incomes. Columns 5 and 6 of Table 2 show how the estimates change when the authors add economic connectedness.</p>
+    </td>
+  </tr>
+</table>
 <p>下载 HTML 后用电脑浏览器打开。按 <strong>→</strong> 翻页，点击图表放大，按 <strong>Esc</strong> 返回。底栏可换色、编辑文字和导出 PDF。</p>
 <p>Download any of the four HTML files and open it in a desktop browser. Press <strong>→</strong> to advance, click the chart to enlarge it and press <strong>Esc</strong> to return. The footer lets you change the theme, edit text and export a PDF.</p>
 <h2>试用 · Try it</h2>

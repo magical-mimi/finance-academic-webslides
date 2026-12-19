@@ -31,17 +31,31 @@ Chetty and coauthors compare U.S. ZIP codes to study how friendships across clas
 
 [中文网页](examples/social-capital/slides.html) · [中文源稿](examples/social-capital/lesson.json)
 
-![中文版第 1 页。跨阶层的友谊与向上流动，含论文原题、作者和汇报日期。](examples/social-capital/cover.png)
-
-![中文版第 2 页。图 6 展示美国邮区的经济连接度和收入流动，并解释成年收入排名相差约 11 个百分位点的比较。](examples/social-capital/evidence.png)
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/cover.png"><img src="examples/social-capital/cover.png" width="100%" alt="中文版第 1 页。跨阶层的友谊与向上流动，含论文原题、作者和汇报日期。"></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/evidence.png"><img src="examples/social-capital/evidence.png" width="100%" alt="中文版第 2 页。图 6 展示美国邮区的经济连接度和收入流动，并解释成年收入排名相差约 11 个百分位点的比较。"></a>
+    </td>
+  </tr>
+</table>
 
 ### English · Low density · Cross-class friendships and upward mobility
 
 [English slides](examples/social-capital/slides-en.html) · [English source](examples/social-capital/lesson-en.json)
 
-![English slide 1. Cross-class friendships and upward mobility, with the original paper title, authors and presentation date.](examples/social-capital/cover-en.png)
-
-![English slide 2. Figure 6 and the 11-percentile-point difference in mean adult income rank between ZIP codes at the 90th and 10th percentiles of economic connectedness.](examples/social-capital/evidence-en.png)
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/cover-en.png"><img src="examples/social-capital/cover-en.png" width="100%" alt="English slide 1. Cross-class friendships and upward mobility, with the original paper title, authors and presentation date."></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/evidence-en.png"><img src="examples/social-capital/evidence-en.png" width="100%" alt="English slide 2. Figure 6 and the 11-percentile-point difference in mean adult income rank between ZIP codes at the 90th and 10th percentiles of economic connectedness."></a>
+    </td>
+  </tr>
+</table>
 
 ### 中文版 · 高密度 · 从好友网络到收入流动
 
@@ -49,17 +63,18 @@ Chetty and coauthors compare U.S. ZIP codes to study how friendships across clas
 
 [高密度中文网页](examples/social-capital/slides-high-zh.html) · [中文源稿](examples/social-capital/lesson-high-zh.json)
 
-**第 1 页　如何衡量跨阶层友谊**
-
-图 1a 比较本人和好友的社会经济地位（SES）。全国样本中，低 SES 用户平均有 38.8% 的好友来自高 SES 群体。把这个比例除以 50% 的人口基准，得到经济连接度 0.776。
-
-![中文高密度第 1 页。图 1a、样本规模、两组好友构成和经济连接度的计算。](examples/social-capital/high-zh-1.png)
-
-**第 2 页　收入相近的邮区，向上流动有何差异？**
-
-图 6 对照家庭收入相近的邮区。表 2 第（5）、（6）列比较加入经济连接度前后的回归结果。
-
-![中文高密度第 2 页。图 6 和表 2 并列展示 24,165 个邮区的回归结果，以及控制收入后的经济连接度系数。](examples/social-capital/high-zh-2.png)
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/high-zh-1.png"><img src="examples/social-capital/high-zh-1.png" width="100%" alt="中文高密度第 1 页。图 1a、样本规模、两组好友构成和经济连接度的计算。"></a>
+      <p><strong>第 1 页　如何衡量跨阶层友谊</strong><br>图 1a 比较本人和好友的社会经济地位（SES）。全国样本中，低 SES 用户平均有 38.8% 的好友来自高 SES 群体。把这个比例除以 50% 的人口基准，得到经济连接度 0.776。</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/high-zh-2.png"><img src="examples/social-capital/high-zh-2.png" width="100%" alt="中文高密度第 2 页。图 6 和表 2 并列展示 24,165 个邮区的回归结果，以及控制收入后的经济连接度系数。"></a>
+      <p><strong>第 2 页　收入相近的邮区，向上流动有何差异？</strong><br>图 6 对照家庭收入相近的邮区。表 2 第（5）、（6）列比较加入经济连接度前后的回归结果。</p>
+    </td>
+  </tr>
+</table>
 
 ### English · High density · From friendship networks to income mobility
 
@@ -67,17 +82,18 @@ This example uses the skill’s medium-density layout at the original type size.
 
 [High-density English slides](examples/social-capital/slides-high-en.html) · [English source](examples/social-capital/lesson-high-en.json)
 
-**Slide 1 · Measuring cross-class friendships**
-
-Figure 1a compares users’ socioeconomic ranks with their friends’ ranks. For users in the lower half, 38.8% of friends are in the upper half on average. Dividing 38.8% by 50% gives an economic connectedness index of 0.776.
-
-![English high-density slide 1. Figure 1a, sample size, friendship shares by socioeconomic status and the calculation of economic connectedness.](examples/social-capital/high-en-1.png)
-
-**Slide 2 · How does mobility vary across ZIP codes with similar incomes?**
-
-Figure 6 compares ZIP codes with similar median incomes. Columns 5 and 6 of Table 2 show how the estimates change when the authors add economic connectedness.
-
-![English high-density slide 2. Figure 6 alongside the regression results for 24,165 ZIP codes and the conditional association between connectedness and mobility.](examples/social-capital/high-en-2.png)
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/high-en-1.png"><img src="examples/social-capital/high-en-1.png" width="100%" alt="English high-density slide 1. Figure 1a, sample size, friendship shares by socioeconomic status and the calculation of economic connectedness."></a>
+      <p><strong>Slide 1 · Measuring cross-class friendships</strong><br>Figure 1a compares users’ socioeconomic ranks with their friends’ ranks. For users in the lower half, 38.8% of friends are in the upper half on average. Dividing 38.8% by 50% gives an economic connectedness index of 0.776.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="examples/social-capital/high-en-2.png"><img src="examples/social-capital/high-en-2.png" width="100%" alt="English high-density slide 2. Figure 6 alongside the regression results for 24,165 ZIP codes and the conditional association between connectedness and mobility."></a>
+      <p><strong>Slide 2 · How does mobility vary across ZIP codes with similar incomes?</strong><br>Figure 6 compares ZIP codes with similar median incomes. Columns 5 and 6 of Table 2 show how the estimates change when the authors add economic connectedness.</p>
+    </td>
+  </tr>
+</table>
 
 下载 HTML 后用电脑浏览器打开。按 **→** 翻页，点击图表放大，按 **Esc** 返回。底栏可换色、编辑文字和导出 PDF。
 
