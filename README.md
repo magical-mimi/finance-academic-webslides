@@ -1,6 +1,6 @@
 # Finance - Academic-webslides
 
-本文基于个人中国一级市场多年经验，将商业计划书的中精炼、高效的经验用在了学术汇报上。
+本skill是基于个人中国一级市场多年经验，将商业计划书的中精炼、高效的经验用在了学术汇报上。
 当前版本可实现：
 1. 将论文 PDF、PPT 或讲义做成中/英文学术汇报的网页，每个语言版本都是一个可离线打开的 16∶9 网页。用方向键翻页，点击原图查看细节，或从底栏导出整套 PDF。
 
@@ -9,7 +9,7 @@
 2. 基于文件，完成对商业计划书的基础版本绘制
 3. 基于文件，完成对企业亮点的提炼
 
-This article is based on my years of experience in China's primary market and applies the concise, efficient techniques from business plans to academic presentations. 
+This skill is based on my years of experience in China's primary market and applies the concise, efficient techniques from business plans to academic presentations. 
 
 The current version can:
 1. Turn PDF, PPT, or lecture notes into English/Chinese academic presentation web pages, with each language version as a 16:9 web page that can be opened offline. Use arrow keys to flip through pages, click on images to see details, or export the full PDF from the bottom bar.
