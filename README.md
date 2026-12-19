@@ -1,6 +1,6 @@
 # Finance - Academic-webslides
 
-本skill是基于个人中国一级市场多年经验，将商业计划书的中精炼、高效的经验用在了学术汇报上。
+本skill是基于本人在中国一级市场多年经验，将商业计划书的中精炼、高效的经验用在了学术汇报上。
 当前版本可实现：
 1. 将论文 PDF、PPT 或讲义做成中/英文学术汇报的网页（尤其是经济/金融/管理类），每个语言版本都是一个可离线打开的 16∶9 网页。用方向键翻页，点击原图查看细节，或从底栏导出整套 PDF。
 2. 低文本密度和高文本密度两种可选
@@ -27,8 +27,7 @@ Chetty 等人研究了美国不同邮区的跨阶层友谊和收入流动。中�
 
 Chetty and coauthors compare U.S. ZIP codes to study how friendships across class lines relate to upward mobility. Both versions use the original figure and the same income-rank comparison.
 
-### 中文版 · 低密度 · 跨阶层的友谊与向上流动
-
+### 中文版案例 · 低密度版 
 [中文网页](examples/social-capital/slides.html) · [中文源稿](examples/social-capital/lesson.json)
 
 <table width="100%">
@@ -57,7 +56,7 @@ Chetty and coauthors compare U.S. ZIP codes to study how friendships across clas
   </tr>
 </table>
 
-### 中文版 · 高密度 · 从好友网络到收入流动
+### 中文版案例 · 高密度版
 
 高密度案例沿用 Skill 的中密度版式和原字号，把标题与汇报日期放在研究概览中。两页都用来讲证据。
 
