@@ -1,0 +1,143 @@
+{
+  "title": "Cross-class friendships and mobility",
+  "meta": "Raj Chetty et al.　·　Nature 608, 108–121 (2022)　·　CC BY 4.0",
+  "report_date": "2026-12-19",
+  "theme": "ocean",
+  "density": "medium",
+  "chapters": [
+    {
+      "label": "English · High density",
+      "pages": [
+        {
+          "label": "Friendship networks",
+          "layout": "study",
+          "title": "People tend to befriend others of similar socioeconomic status",
+          "lead": "The authors split each birth cohort at the median of socioeconomic status (SES). The two groups differ by **31.8 percentage points** in the share of friends above the median.",
+          "blocks": [
+            {
+              "type": "metrics",
+              "items": [
+                [
+                  "U.S. Facebook users",
+                  "72.2 million"
+                ],
+                [
+                  "Friendships",
+                  "21 billion"
+                ],
+                [
+                  "Age range",
+                  "25–44 years"
+                ]
+              ]
+            },
+            {
+              "type": "image",
+              "src": "fig-1a.png",
+              "label": "Figure 1a  ·  SES ranks of users and their friends",
+              "alt": "Friends’ mean socioeconomic rank rises with a user’s own rank. The slope is 0.44 for all friends and 0.46 for the ten closest friends.",
+              "surface": "white"
+            }
+          ],
+          "aside": [
+            {
+              "type": "prose",
+              "label": "All friends and close friends",
+              "paragraphs": [
+                "Users were active in the past 30 days, had at least 100 U.S. friends and had a known ZIP code. A gap of 10 percentile points in SES rank corresponds to **4.4 points** in friends’ mean rank and **4.6 points** for the ten closest friends."
+              ]
+            },
+            {
+              "type": "table",
+              "label": "Friends in the upper half of the SES distribution",
+              "headers": [
+                "User’s SES",
+                "Mean share"
+              ],
+              "rows": [
+                [
+                  "Below median",
+                  "38.8%"
+                ],
+                [
+                  "Above median",
+                  "70.6%"
+                ],
+                [
+                  "Population benchmark",
+                  "50.0%"
+                ]
+              ]
+            },
+            {
+              "type": "tex",
+              "label": "Economic connectedness (EC)",
+              "latex": "\\mathrm{EC}=38.8\\%\\div 50\\%=0.776",
+              "text": "Among lower-SES users, 38.8% of friends are in the upper half, **22.4%** below the 50% benchmark. This example uses national data. The authors also compute EC for each ZIP code."
+            }
+          ]
+        },
+        {
+          "label": "Upward mobility",
+          "layout": "study",
+          "title": "Upward mobility is higher in better-connected ZIP codes",
+          "lead": "For children from low-income families, mean adult household income rank was about **11 percentile points** higher in ZIP codes at the 90th percentile of EC than in those at the 10th. Across ZIP codes, the correlation was **0.69**.",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "fig-6.png",
+              "surface": "white",
+              "label": "Figure 6  ·  Median household income (2014–18) and EC by ZIP code",
+              "alt": "Chetty et al. (2022), Figure 6. Each dot is a ZIP code. Blue denotes higher predicted adult household income ranks and red denotes lower ranks. The axes show median household income and economic connectedness."
+            }
+          ],
+          "aside": [
+            {
+              "type": "prose",
+              "label": "Income rank in adulthood",
+              "paragraphs": [
+                "Each dot is a ZIP code. Blue marks higher predicted adult household income ranks for the 1978–83 cohorts whose parents were at the 25th U.S. income percentile. At similar median incomes, blue dots cluster higher up."
+              ]
+            },
+            {
+              "type": "table",
+              "label": "Table 2  ·  Standardized slopes, 24,165 ZIP codes",
+              "headers": [
+                "Predictor",
+                "(5) Income only",
+                "(6) Income + EC"
+              ],
+              "rows": [
+                [
+                  "Median income",
+                  "0.574 (0.023)",
+                  "0.209 (0.029)"
+                ],
+                [
+                  "EC",
+                  "—",
+                  "0.548 (0.038)"
+                ],
+                [
+                  "R²",
+                  "0.330",
+                  "0.496"
+                ]
+              ]
+            },
+            {
+              "type": "prose",
+              "label": "Holding 2000 Census median income fixed",
+              "paragraphs": [
+                "Where EC is one standard deviation higher, upward mobility averages **0.548 standard deviations** higher.",
+                "Weights count children with below-median parental income. Standard errors in parentheses are clustered by commuting zone."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "lang": "en",
+  "cover": false
+}

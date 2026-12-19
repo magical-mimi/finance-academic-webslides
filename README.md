@@ -14,7 +14,7 @@ Chetty 等人研究了美国不同邮区的跨阶层友谊和收入流动。中�
 
 Chetty and coauthors compare U.S. ZIP codes to study how friendships across class lines relate to upward mobility. Both versions use the original figure and the same income-rank comparison.
 
-### 中文版 · 跨阶层的友谊与向上流动
+### 中文版 · 低密度 · 跨阶层的友谊与向上流动
 
 [中文网页](examples/social-capital/slides.html) · [中文源稿](examples/social-capital/lesson.json)
 
@@ -22,7 +22,7 @@ Chetty and coauthors compare U.S. ZIP codes to study how friendships across clas
 
 ![中文版第 2 页。图 6 展示美国邮区的经济连接度和收入流动，并解释成年收入排名相差约 11 个百分位点的比较。](examples/social-capital/evidence.png)
 
-### English · Cross-class friendships and upward mobility
+### English · Low density · Cross-class friendships and upward mobility
 
 [English slides](examples/social-capital/slides-en.html) · [English source](examples/social-capital/lesson-en.json)
 
@@ -30,9 +30,45 @@ Chetty and coauthors compare U.S. ZIP codes to study how friendships across clas
 
 ![English slide 2. Figure 6 and the 11-percentile-point difference in mean adult income rank between ZIP codes at the 90th and 10th percentiles of economic connectedness.](examples/social-capital/evidence-en.png)
 
+### 中文版 · 高密度 · 从好友网络到收入流动
+
+高密度案例沿用 Skill 的中密度版式和原字号，把标题与汇报日期放在研究概览中。两页都用来讲证据。
+
+[高密度中文网页](examples/social-capital/slides-high-zh.html) · [中文源稿](examples/social-capital/lesson-high-zh.json)
+
+**第 1 页　如何衡量跨阶层友谊**
+
+图 1a 比较本人和好友的社会经济地位（SES）。全国样本中，低 SES 用户平均有 38.8% 的好友来自高 SES 群体。把这个比例除以 50% 的人口基准，得到经济连接度 0.776。
+
+![中文高密度第 1 页。图 1a、样本规模、两组好友构成和经济连接度的计算。](examples/social-capital/high-zh-1.png)
+
+**第 2 页　收入相近的邮区，向上流动有何差异？**
+
+图 6 对照家庭收入相近的邮区。表 2 第（5）、（6）列比较加入经济连接度前后的回归结果。
+
+![中文高密度第 2 页。图 6 和表 2 并列展示 24,165 个邮区的回归结果，以及控制收入后的经济连接度系数。](examples/social-capital/high-zh-2.png)
+
+### English · High density · From friendship networks to income mobility
+
+This example uses the skill’s medium-density layout at the original type size. Placing the title and date on the research overview leaves both slides available for evidence.
+
+[High-density English slides](examples/social-capital/slides-high-en.html) · [English source](examples/social-capital/lesson-high-en.json)
+
+**Slide 1 · Measuring cross-class friendships**
+
+Figure 1a compares users’ socioeconomic ranks with their friends’ ranks. For users in the lower half, 38.8% of friends are in the upper half on average. Dividing 38.8% by 50% gives an economic connectedness index of 0.776.
+
+![English high-density slide 1. Figure 1a, sample size, friendship shares by socioeconomic status and the calculation of economic connectedness.](examples/social-capital/high-en-1.png)
+
+**Slide 2 · How does mobility vary across ZIP codes with similar incomes?**
+
+Figure 6 compares ZIP codes with similar median incomes. Columns 5 and 6 of Table 2 show how the estimates change when the authors add economic connectedness.
+
+![English high-density slide 2. Figure 6 alongside the regression results for 24,165 ZIP codes and the conditional association between connectedness and mobility.](examples/social-capital/high-en-2.png)
+
 下载 HTML 后用电脑浏览器打开。按 **→** 翻页，点击图表放大，按 **Esc** 返回。底栏可换色、编辑文字和导出 PDF。
 
-Download either HTML file and open it in a desktop browser. Press **→** to advance, click the chart to enlarge it and press **Esc** to return. The footer lets you change the theme, edit text and export a PDF.
+Download any of the four HTML files and open it in a desktop browser. Press **→** to advance, click the chart to enlarge it and press **Esc** to return. The footer lets you change the theme, edit text and export a PDF.
 
 ## 试用 · Try it
 
@@ -46,8 +82,12 @@ Choose low density to explain one comparison at a time or medium density to comp
 
 ## 图源 · Attribution
 
-Raj Chetty et al. (2022). [Social capital I: measurement and associations with economic mobility](https://doi.org/10.1038/s41586-022-04996-4). *Nature* 608, 108–121. [Figure 6](https://www.nature.com/articles/s41586-022-04996-4/figures/6) © The Author(s) 2022, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Raj Chetty et al. (2022). [Social capital I: measurement and associations with economic mobility](https://doi.org/10.1038/s41586-022-04996-4). *Nature* 608, 108–121. [Figure 1a](https://www.nature.com/articles/s41586-022-04996-4/figures/1), [Figure 6](https://www.nature.com/articles/s41586-022-04996-4/figures/6) and [Table 2](https://www.nature.com/articles/s41586-022-04996-4/tables/2) © The Author(s) 2022, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-图 6 从[论文第 119 页](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=12)截取并转为 PNG，保留原始坐标、颜色和图例。相关系数 0.69 和约 11 个百分位点的差距来自[第 115 页的邮区分析](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=8)。40% 是课堂算例的假设值。
+图 6 从[论文第 119 页](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=12)截取并转为 PNG，保留原始坐标、颜色和图例。相关系数 0.69 和约 11 个百分位点的差距来自[第 115 页的邮区分析](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=8)。低密度版中的 40% 是课堂算例的假设值。
 
-Figure 6 was cropped from [page 119](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=12) and rendered as a PNG with the original axes, colors and legend. The correlation of 0.69 and the gap of about 11 percentile points come from the [ZIP code analysis on page 115](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=8). The 40% share is an illustrative input.
+Figure 6 was cropped from [page 119](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=12) and rendered as a PNG with the original axes, colors and legend. The correlation of 0.69 and the gap of about 11 percentile points come from the [ZIP code analysis on page 115](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=8). The low-density deck uses 40% as an illustrative input.
+
+高密度版另从[第 109 页](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=2)截取图 1a 并转为 PNG，保留原图坐标和图例。好友占比来自[第 110 页](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=3)，31.8 个百分点和 0.776 据此换算。回归表节选并重新排版自[第 118 页表 2](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=11)首个面板第（5）、（6）列，保留系数和聚类标准误，省略显著性星号。
+
+The high-density slides also use panel 1a, cropped from [page 109](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=2) and converted to PNG with the original axes and legend. The gap of 31.8 percentage points and the index of 0.776 are calculated from the shares on [page 110](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=3). The regression table reformats columns 5 and 6 of the first panel of [Table 2 on page 118](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=11), retaining the coefficients and clustered standard errors and omitting significance stars.
