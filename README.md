@@ -1,12 +1,23 @@
 # Finance - Academic-webslides
 
-我把在中国一级市场多年撰写商业计划书的经验用在了学术汇报上。每页先讲清一个问题，再把原图、公式和关键数字放在一起，方便听众核对结论。
+本文基于个人中国一级市场多年经验，将商业计划书的中精炼、高效的经验用在了学术汇报上。
+当前版本可实现：
+1. 将论文 PDF、PPT 或讲义做成中/英文学术汇报的网页，每个语言版本都是一个可离线打开的 16∶9 网页。用方向键翻页，点击原图查看细节，或从底栏导出整套 PDF。
 
-这个 Codex Skill 能把论文 PDF、PPT 或讲义做成中英文课件。每个语言版本都是一个可离线打开的 16∶9 网页。用方向键翻页，点击原图查看细节，或从底栏导出整套 PDF。
+未来更新内容：
+1. 基于文件，完成充满真人感的、利于演讲汇报跟随的关键点总结
+2. 基于文件，完成对商业计划书的基础版本绘制
+3. 基于文件，完成对企业亮点的提炼
 
-I built this Codex skill for economics and finance seminars, drawing on years of writing business plans for companies raising capital in China. Each slide pairs a claim with the figure, equation or estimate an audience needs to assess it.
+This article is based on my years of experience in China's primary market and applies the concise, efficient techniques from business plans to academic presentations. 
 
-Start with a paper, a PowerPoint deck or lecture notes. The skill produces a standalone 16:9 HTML file in Chinese or English. Use the arrow keys to present, click a figure to enlarge it, or export the deck as a PDF from the footer.
+The current version can:
+1. Turn PDF, PPT, or lecture notes into English/Chinese academic presentation web pages, with each language version as a 16:9 web page that can be opened offline. Use arrow keys to flip through pages, click on images to see details, or export the full PDF from the bottom bar.
+
+Future updates will include:
+1. Based on files, generate key point summaries that feel realistic and are easy to follow during presentations.
+2. Based on files, create a basic version of a business plan.
+3. Based on files, extract the highlights of a company.
 
 ## 两页案例 · Two-slide demo
 
