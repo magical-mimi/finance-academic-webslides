@@ -1,6 +1,6 @@
-# Finance - Academic-webslides
+# Finance - Academic-webslides 简练而克制的网页ppt制作 Simple & restrained webslides creation
 
-本skill是基于本人在中国一级市场多年经验，将商业计划书的中精炼、高效的经验用在了学术汇报上。
+本skill是基于本人在中国一级市场多年经验，将商业计划书的中精炼、高效的经验用在了学术汇报上。相对于海量的美化风格，本skill设计的网页风格严谨，简练，克制，没有艺术性拓展的风险，适合在严肃的商务和学术场合使用。
 当前版本可实现：
 1. 将论文 PDF、PPT 或讲义做成中/英文学术汇报的网页（尤其是经济/金融/管理类），每个语言版本都是一个可离线打开的 16∶9 网页。用方向键翻页，点击原图查看细节，或从底栏导出整套 PDF。
 2. 低文本密度和高文本密度两种可选
@@ -10,7 +10,7 @@
 2. 基于文件，完成对商业计划书的基础版本绘制
 3. 基于文件，完成对企业亮点的提炼
 
-This skill is based on my years of experience in China's primary market and applies the concise, efficient techniques from business plans to academic presentations. 
+This skill is based on my years of experience in China's primary market and applies the concise, efficient techniques from business plans to academic presentations. Compared to the countless beautified styles out there, the web style designed by this skill is rigorous, simple, and restrained, without the risk of artistic overreach, making it suitable for serious business and academic settings.
 
 The current version can:
 1. Turn PDF, PPT, or lecture notes into English/Chinese academic presentation web pages(especially in economics, finance, or management), with each language version as a 16:9 web page that can be opened offline. Use arrow keys to flip through pages, click on images to see details, or export the full PDF from the bottom bar.
@@ -57,9 +57,6 @@ Chetty and coauthors compare U.S. ZIP codes to study how friendships across clas
 </table>
 
 ### 中文版案例 · 高密度版
-
-高密度案例沿用 Skill 的中密度版式和原字号，把标题与汇报日期放在研究概览中。两页都用来讲证据。
-
 [高密度中文网页](examples/social-capital/slides-high-zh.html) · [中文源稿](examples/social-capital/lesson-high-zh.json)
 
 <table width="100%">
