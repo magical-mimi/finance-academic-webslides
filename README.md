@@ -33,7 +33,7 @@ Chetty and coauthors compare U.S. ZIP codes to study how friendships across clas
 <table width="100%">
   <tr>
     <td width="50%" valign="top">
-      <a href="examples/social-capital/cover.png"><img src="examples/social-capital/cover.png" width="100%" alt="中文版第 1 页。跨阶层的友谊与向上流动，含论文原题、作者和汇报日期。"></a>
+      <a href="examples/social-capital/weighting.png"><img src="examples/social-capital/weighting.png" width="100%" alt="中文低密度第 1 页。两位居民的好友占比分别为 20% 和 60%。按人平均为 40%，合并名单为 50%。按论文方法计算，经济连接度为 0.80。"></a>
     </td>
     <td width="50%" valign="top">
       <a href="examples/social-capital/evidence.png"><img src="examples/social-capital/evidence.png" width="100%" alt="中文版第 2 页。图 6 展示美国邮区的经济连接度和收入流动，并解释成年收入排名相差约 11 个百分位点的比较。"></a>
@@ -48,7 +48,7 @@ Chetty and coauthors compare U.S. ZIP codes to study how friendships across clas
 <table width="100%">
   <tr>
     <td width="50%" valign="top">
-      <a href="examples/social-capital/cover-en.png"><img src="examples/social-capital/cover-en.png" width="100%" alt="English slide 1. Cross-class friendships and upward mobility, with the original paper title, authors and presentation date."></a>
+      <a href="examples/social-capital/weighting-en.png"><img src="examples/social-capital/weighting-en.png" width="100%" alt="English low-density slide 1. Two residents have 20% and 60% of friends above the median. Equal weights give 40% and an EC of 0.80. Pooling the lists gives 50%."></a>
     </td>
     <td width="50%" valign="top">
       <a href="examples/social-capital/evidence-en.png"><img src="examples/social-capital/evidence-en.png" width="100%" alt="English slide 2. Figure 6 and the 11-percentile-point difference in mean adult income rank between ZIP codes at the 90th and 10th percentiles of economic connectedness."></a>
@@ -104,17 +104,17 @@ Download any of the four HTML files and open it in a desktop browser. Press **�
 
 Choose low density to explain one comparison at a time or medium density to compare several results side by side. The skill asks for a preference if you omit it.
 
-> 用 `$finance-academic-webslides` 把这篇论文做成两页低密度中文课件。第一页放标题和汇报日期。第二页保留一幅原图，用算例讲清指标，再解释主要发现。
+> 用 `$finance-academic-webslides` 把这篇论文做成两页低密度中文课件。省去封面。第一页用两位居民的假设数据，解释按人平均与合并好友名单的区别。第二页保留图 6，解释不同邮区的收入流动差异。
 
-> Use `$finance-academic-webslides` to make two low-density slides in English. Put the title and presentation date on the cover. On the second slide, keep one original figure, explain the measure with a worked example and interpret the main comparison.
+> Use `$finance-academic-webslides` to make two low-density slides in English. Skip the cover. On slide 1, use two hypothetical residents to show how averaging individual shares differs from pooling friend lists. On slide 2, use Figure 6 to explain how upward mobility varies across ZIP codes.
 
 ## 图源 · Attribution
 
 Raj Chetty et al. (2022). [Social capital I: measurement and associations with economic mobility](https://doi.org/10.1038/s41586-022-04996-4). *Nature* 608, 108–121. [Figure 1a](https://www.nature.com/articles/s41586-022-04996-4/figures/1), [Figure 6](https://www.nature.com/articles/s41586-022-04996-4/figures/6) and [Table 2](https://www.nature.com/articles/s41586-022-04996-4/tables/2) © The Author(s) 2022, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-图 6 从[论文第 119 页](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=12)截取并转为 PNG，保留原始坐标、颜色和图例。相关系数 0.69 和约 11 个百分位点的差距来自[第 115 页的邮区分析](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=8)。低密度版中的 40% 是课堂算例的假设值。
+图 6 从[论文第 119 页](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=12)截取并转为 PNG，保留原始坐标、颜色和图例。相关系数 0.69 和约 11 个百分位点的差距来自[第 115 页的邮区分析](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=8)。低密度版按[论文方法部分的公式（1）至（3）](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=16)设计课堂算例。两位居民的好友数和占比均为假设值，按人平均得出 40%。
 
-Figure 6 was cropped from [page 119](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=12) and rendered as a PNG with the original axes, colors and legend. The correlation of 0.69 and the gap of about 11 percentile points come from the [ZIP code analysis on page 115](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=8). The low-density deck uses 40% as an illustrative input.
+Figure 6 was cropped from [page 119](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=12) and rendered as a PNG with the original axes, colors and legend. The correlation of 0.69 and the gap of about 11 percentile points come from the [ZIP code analysis on page 115](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=8). The low-density example follows [equations (1)–(3) in the Methods](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=16). The two residents and their friend lists are hypothetical. Their shares average 40%.
 
 高密度版另从[第 109 页](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=2)截取图 1a 并转为 PNG，保留原图坐标和图例。好友占比来自[第 110 页](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=3)，31.8 个百分点和 0.776 据此换算。回归表节选并重新排版自[第 118 页表 2](https://www.nature.com/articles/s41586-022-04996-4.pdf#page=11)首个面板第（5）、（6）列，保留系数和聚类标准误，省略显著性星号。
 

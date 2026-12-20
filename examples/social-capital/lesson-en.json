@@ -9,10 +9,62 @@
       "label": "Economics seminar",
       "pages": [
         {
-          "label": "Cover",
-          "layout": "cover",
-          "title": "Cross-class friendships and upward mobility",
-          "lead": "Social capital I: measurement and associations with economic mobility"
+          "label": "Friendship shares",
+          "layout": "study",
+          "title": "Do people with more friends get more weight?",
+          "lead": "Chetty and coauthors rank Americans by socioeconomic status (SES) within each birth cohort. For each person below the median, they calculate the share of friends above it.",
+          "blocks": [
+            {
+              "type": "table",
+              "label": "Classroom example · Two residents of the same ZIP code, both below the SES median",
+              "headers": [
+                "Resident",
+                "Total friends",
+                "Friends above the median",
+                "Share above the median"
+              ],
+              "rows": [
+                [
+                  "A",
+                  "100",
+                  "20",
+                  "**20%**"
+                ],
+                [
+                  "B",
+                  "300",
+                  "180",
+                  "**60%**"
+                ]
+              ]
+            },
+            {
+              "type": "compare",
+              "items": [
+                [
+                  "Equal weight per person gives 40%",
+                  "Pick A or B with equal probability, then pick a friend of that person at random. Each resident gets **half the weight**."
+                ],
+                [
+                  "Pooling friendships gives 50%",
+                  "Half of the 400 friendships cross the median. A random pick is **three times** as likely to come from B’s list as from A’s."
+                ]
+              ]
+            },
+            {
+              "type": "tex",
+              "label": "Economic connectedness (EC)",
+              "latex": "\\mathrm{EC} = [(20\\% + 60\\%) \\div 2] \\div 50\\% = 40\\% \\div 50\\% = 0.80",
+              "text": "The authors weight residents equally and divide by the 50% population benchmark. Here, 40% falls **10 percentage points** below that benchmark, a relative gap of **20%**."
+            },
+            {
+              "type": "prose",
+              "label": "Cross-class friendships in the U.S. sample",
+              "paragraphs": [
+                "For users below the median, **38.8%** of friends were above it on average, implying an EC of **0.776**. ZIP code estimates include friends who live elsewhere."
+              ]
+            }
+          ]
         },
         {
           "label": "ZIP codes",
@@ -50,5 +102,6 @@
       ]
     }
   ],
-  "lang": "en"
+  "lang": "en",
+  "cover": false
 }
